@@ -40,6 +40,22 @@ RE_GENERATING = re.compile(
 )
 RE_SCENE = re.compile(_PREFIX + r"\[SCENE\] Set Source \[(?P<name>.*)\]\s*$")
 
+# Subida de nivel. Es un mensaje del sistema (el texto empieza por ": "), con
+# el nombre del personaje, su clase entre paréntesis y el nivel nuevo al final:
+#
+#     ... [INFO Client 28692] : Nombre (Monk) is now level 16
+#     ... [INFO Client 15064] : Nombre (Monje) es ahora nivel 8
+#
+# La frase del medio cambia con el idioma del juego, así que no se exige un
+# texto concreto: solo la forma (nombre sin espacios, clase entre paréntesis,
+# unas palabras sin cifras y un número al final). El chat nunca empieza por
+# ": " (lleva delante el canal o el nombre de quien escribe), así que nadie
+# puede colar una subida de nivel escribiéndola en el chat.
+RE_LEVEL_UP = re.compile(
+    _PREFIX
+    + r": (?P<name>[^\s():]+) \((?P<cls>[^()]+)\) (?P<text>[^\d()]*[^\d()\s]) (?P<level>\d{1,3})[.!]?\s*$"
+)
+
 #: Valores de ``Set Source`` que no son nombres de zona.
 PLACEHOLDERS = frozenset({"(null)", "(unknown)"})
 
@@ -59,6 +75,29 @@ class ZoneEvent:
     seed: int | None = None
     timestamp: str | None = None
     log_ms: int | None = None
+
+
+@dataclass(frozen=True)
+class LevelEvent:
+    """Un personaje ha subido de nivel (el tuyo o el de otro jugador de la instancia)."""
+
+    name: str
+    character_class: str
+    level: int
+    timestamp: str | None = None
+
+
+def parse_level_up(line: str) -> LevelEvent | None:
+    """``LevelEvent`` si la línea es una subida de nivel; si no, None."""
+    if "] : " not in line or ") " not in line:
+        return None
+    m = RE_LEVEL_UP.match(line)
+    if m is None:
+        return None
+    level = int(m["level"])
+    if not 2 <= level <= 100:
+        return None
+    return LevelEvent(name=m["name"], character_class=m["cls"].strip(), level=level, timestamp=m["ts"])
 
 
 class ZoneParser:

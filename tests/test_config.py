@@ -6,6 +6,7 @@ import pytest
 
 from poe_overlay import hotkeys as hk
 from poe_overlay.config import DEFAULT_HOTKEYS, load_config, parse_config, save_window_position
+from poe_overlay.leveling import Character
 from poe_overlay.route import load_route
 from poe_overlay.state import State, load_state, save_state
 from poe_overlay.tracker import Zone
@@ -192,7 +193,8 @@ def test_parse_hotkey_invalido(bad):
 def test_progreso_ida_y_vuelta(tmp_path):
     path = tmp_path / "progreso.json"
     state = State(route_path="C:/overlay/ruta.yaml", step_index=6,
-                  zone=Zone("G1_4", "The Grelwood", 4), known_names={"G1_4": "The Grelwood"})
+                  zone=Zone("G1_4", "The Grelwood", 4), known_names={"G1_4": "The Grelwood"},
+                  character=Character("Yo", "Monk", 16, "2026/12/03 18:23:33", 15, True, 4242))
     save_state(path, state)
     assert load_state(path) == state
     assert '"paso": 7' in path.read_text(encoding="utf-8")
@@ -205,3 +207,35 @@ def test_progreso_danado_empieza_de_cero(tmp_path, content):
     path.write_text(content, encoding="utf-8")
     assert load_state(path) == State()
     assert load_state(tmp_path / "no_existe.json") == State()
+
+
+def test_progreso_sin_personaje_o_con_datos_raros(tmp_path):
+    path = tmp_path / "progreso.json"
+    path.write_text('{"paso": 3}', encoding="utf-8")                      # progreso de una versión anterior
+    assert load_state(path).character == Character() and load_state(path).step_index == 2
+    path.write_text('{"personaje": {"nivel": 500, "nombre": 7, "armas_vistas_hasta": -1, "en_ciudad": "si"}}',
+                    encoding="utf-8")
+    assert load_state(path).character == Character()
+    path.write_text('{"personaje": {"nivel": 7, "clase": "Monk"}}', encoding="utf-8")
+    assert load_state(path).character == Character(character_class="Monk", level=7)
+
+
+# --------------------------------------------------------------------- nivel
+
+def test_ventana_de_nivel_por_defecto_y_configurada():
+    config = parse(MINIMAL)
+    assert config.level.enabled and config.level.weapon == "auto"
+    assert config.level.guide_path == Path("C:/overlay/guia_nivel.yaml")
+    config = parse(MINIMAL + "nivel:\n  mostrar: false\n  guia: guias/otra.yaml\n  arma: crossbow\n")
+    assert not config.level.enabled and config.level.weapon == "crossbow"
+    assert config.level.guide_path == Path("C:/overlay/guias/otra.yaml")
+    assert parse(MINIMAL + "nivel:\n").level.enabled
+
+
+def test_errores_en_la_seccion_nivel():
+    found = errors(MINIMAL + "nivel:\n  mostar: true\n  arma: [bow]\n  mostrar: quizá\n")
+    assert found == [
+        (4, "clave desconocida «mostar» en «nivel». ¿Querías decir «mostrar»?"),
+        (5, "«nivel.arma» debe ser un texto"),
+        (6, "«nivel.mostrar» debe ser true o false"),
+    ]

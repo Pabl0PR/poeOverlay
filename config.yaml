@@ -41,6 +41,9 @@ hotkeys:
   reiniciar_ruta: "ctrl+alt+shift+r"   # vuelve al paso 1 sin pedir confirmación
   recargar_ruta: "ctrl+alt+l"          # la ruta también se recarga sola al guardar el archivo
   modo_edicion: "ctrl+alt+m"           # mover la ventana con el ratón; púlsalo otra vez para terminar
+  mostrar_ocultar_nivel: "ctrl+alt+n"  # muestra u oculta solo la ventana de nivel
+  nivel_mas: "ctrl+alt+up"             # corrige a mano el nivel del personaje (+1)
+  nivel_menos: "ctrl+alt+down"         # corrige a mano el nivel del personaje (-1)
 
 # Etiquetas de las notas: true = se muestran, false = se ocultan todas las de esa
 # etiqueta. Las etiquetas que uses en la ruta y no aparezcan aquí se muestran.
@@ -60,6 +63,17 @@ colores_etiquetas:
   aviso: "#ffa657"
   nivel: "#bc8cff"             # púrpura
   nota: "#b1bac4"
+
+# Ventana de nivel: va pegada debajo de la de ruta. Dice si vas underlevel,
+# normal u overlevel para la zona, marca las zonas buenas de exp y avisa de las
+# armas nuevas del vendor. El nivel sale de las líneas «... is now level N» de
+# Client.txt (se sigue al último personaje que sube de nivel).
+nivel:
+  mostrar: true                # false: no se muestra la ventana de nivel
+  guia: guia_nivel.yaml        # niveles por zona y armas por nivel; se recarga sola al guardarla
+  arma: auto                   # auto = según la clase del personaje (Monk -> quarterstaff...);
+                               # o un tipo de guia_nivel.yaml: bow, crossbow, quarterstaff, spear,
+                               # dagger, talisman, one_hand_mace, two_hand_mace...; ninguna = sin avisos
 
 # Zonas en las que entrar nunca da aviso de «fuera de ruta» (ciudades y hideouts).
 # Son patrones sobre el id interno; «*» vale por cualquier texto.

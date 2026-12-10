@@ -106,11 +106,36 @@ def render_html(
     return "".join(parts)
 
 
-class OverlayWindow(QWidget):
-    #: Nueva posición (x, y) al soltar la ventana tras arrastrarla.
-    moved = Signal(int, int)
+def add_shadow(widget: QWidget) -> None:
+    """Sombra para que el contenido se lea con el fondo muy transparente."""
+    shadow = QGraphicsDropShadowEffect(widget)
+    shadow.setBlurRadius(6)
+    shadow.setOffset(1, 1)
+    shadow.setColor(QColor(0, 0, 0, 230))
+    widget.setGraphicsEffect(shadow)
 
-    def __init__(self, config: Config) -> None:
+
+def make_label(parent: QWidget, config: Config) -> QLabel:
+    """Etiqueta de texto enriquecido con el aspecto común de las ventanas."""
+    label = QLabel(parent)
+    label.setTextFormat(Qt.TextFormat.RichText)
+    label.setWordWrap(True)
+    label.setAlignment(Qt.AlignmentFlag.AlignLeft | Qt.AlignmentFlag.AlignTop)
+    label.setAttribute(Qt.WidgetAttribute.WA_TransparentForMouseEvents)
+    label.setFont(QFont(config.window.font_family, config.window.font_size))
+    label.setStyleSheet(f"color: {C_TEXT}; background: transparent;")
+    add_shadow(label)
+    return label
+
+
+class PanelWindow(QWidget):
+    """Lo común a las ventanas del overlay: siempre encima, sin bordes,
+    translúcidas, nunca toman el foco y dejan pasar los clics."""
+
+    #: En modo edición se puede agarrar y arrastrar con el ratón.
+    grabbable = True
+
+    def __init__(self, config: Config, title: str) -> None:
         super().__init__(
             None,
             Qt.WindowType.FramelessWindowHint
@@ -120,42 +145,13 @@ class OverlayWindow(QWidget):
         )
         self._config = config
         self._edit = False
-        self._drag_offset = None
 
         self.setAttribute(Qt.WidgetAttribute.WA_TranslucentBackground)
         self.setAttribute(Qt.WidgetAttribute.WA_ShowWithoutActivating)
         self.setFocusPolicy(Qt.FocusPolicy.NoFocus)
-        self.setWindowTitle("PoE2 Overlay")
-
-        win = config.window
-        self._label = QLabel(self)
-        self._label.setTextFormat(Qt.TextFormat.RichText)
-        self._label.setWordWrap(True)
-        self._label.setAlignment(Qt.AlignmentFlag.AlignLeft | Qt.AlignmentFlag.AlignTop)
-        self._label.setAttribute(Qt.WidgetAttribute.WA_TransparentForMouseEvents)
-        self._label.setFont(QFont(win.font_family, win.font_size))
-        self._label.setStyleSheet(f"color: {C_TEXT}; background: transparent;")
-
-        shadow = QGraphicsDropShadowEffect(self._label)  # legibilidad con fondo muy transparente
-        shadow.setBlurRadius(6)
-        shadow.setOffset(1, 1)
-        shadow.setColor(QColor(0, 0, 0, 230))
-        self._label.setGraphicsEffect(shadow)
-
-        layout = QVBoxLayout(self)
-        layout.setContentsMargins(12, 9, 12, 10)
-        layout.addWidget(self._label)
-
-        self.setFixedWidth(win.width)
-        self.setWindowOpacity(win.opacity)
-        self.move(win.x, win.y)
-
-    # ------------------------------------------------------------- contenido
-
-    def set_html(self, content: str) -> None:
-        if content != self._label.text():
-            self._label.setText(content)
-        self._fit()
+        self.setWindowTitle(title)
+        self.setFixedWidth(config.window.width)
+        self.setWindowOpacity(config.window.opacity)
 
     def _fit(self) -> None:
         height = self.layout().totalHeightForWidth(self.width())
@@ -173,10 +169,10 @@ class OverlayWindow(QWidget):
             self.hide()
 
     def apply_native_styles(self) -> None:
-        """Deja pasar los clics (salvo en modo edición), nunca toma el foco y
-        se mantiene encima."""
+        """Deja pasar los clics (salvo si se está moviendo en modo edición),
+        nunca toma el foco y se mantiene encima."""
         hwnd = int(self.winId())
-        winutil.set_click_through(hwnd, not self._edit)
+        winutil.set_click_through(hwnd, not (self._edit and self.grabbable))
         winutil.keep_on_top(hwnd)
 
     # ----------------------------------------------------------- modo edición
@@ -187,27 +183,11 @@ class OverlayWindow(QWidget):
 
     def set_edit_mode(self, enabled: bool) -> None:
         self._edit = enabled
-        self._drag_offset = None
-        self.setCursor(Qt.CursorShape.SizeAllCursor if enabled else Qt.CursorShape.ArrowCursor)
+        if self.grabbable:
+            self.setCursor(Qt.CursorShape.SizeAllCursor if enabled else Qt.CursorShape.ArrowCursor)
         if self.isVisible():
             self.apply_native_styles()
         self.update()
-
-    def mousePressEvent(self, event) -> None:
-        if self._edit and event.button() == Qt.MouseButton.LeftButton:
-            self._drag_offset = event.globalPosition().toPoint() - self.frameGeometry().topLeft()
-            event.accept()
-
-    def mouseMoveEvent(self, event) -> None:
-        if self._drag_offset is not None and event.buttons() & Qt.MouseButton.LeftButton:
-            self.move(event.globalPosition().toPoint() - self._drag_offset)
-            event.accept()
-
-    def mouseReleaseEvent(self, event) -> None:
-        if self._drag_offset is not None:
-            self._drag_offset = None
-            self.moved.emit(self.x(), self.y())
-            event.accept()
 
     # ----------------------------------------------------------------- fondo
 
@@ -230,3 +210,58 @@ class OverlayWindow(QWidget):
         else:
             painter.setPen(Qt.PenStyle.NoPen)
         painter.drawRoundedRect(self.rect().adjusted(1, 1, -1, -1), 8, 8)
+
+
+class OverlayWindow(PanelWindow):
+    #: Nueva posición (x, y) al soltar la ventana tras arrastrarla.
+    moved = Signal(int, int)
+    #: La ventana se ha movido o ha cambiado de tamaño (para recolocar la de nivel).
+    geometry_changed = Signal()
+
+    def __init__(self, config: Config) -> None:
+        super().__init__(config, "PoE2 Overlay")
+        self._drag_offset = None
+
+        self._label = make_label(self, config)
+        layout = QVBoxLayout(self)
+        layout.setContentsMargins(12, 9, 12, 10)
+        layout.addWidget(self._label)
+
+        self.move(config.window.x, config.window.y)
+
+    # ------------------------------------------------------------- contenido
+
+    def set_html(self, content: str) -> None:
+        if content != self._label.text():
+            self._label.setText(content)
+        self._fit()
+
+    def moveEvent(self, event) -> None:
+        super().moveEvent(event)
+        self.geometry_changed.emit()
+
+    def resizeEvent(self, event) -> None:
+        super().resizeEvent(event)
+        self.geometry_changed.emit()
+
+    # ----------------------------------------------------------- modo edición
+
+    def set_edit_mode(self, enabled: bool) -> None:
+        self._drag_offset = None
+        super().set_edit_mode(enabled)
+
+    def mousePressEvent(self, event) -> None:
+        if self._edit and event.button() == Qt.MouseButton.LeftButton:
+            self._drag_offset = event.globalPosition().toPoint() - self.frameGeometry().topLeft()
+            event.accept()
+
+    def mouseMoveEvent(self, event) -> None:
+        if self._drag_offset is not None and event.buttons() & Qt.MouseButton.LeftButton:
+            self.move(event.globalPosition().toPoint() - self._drag_offset)
+            event.accept()
+
+    def mouseReleaseEvent(self, event) -> None:
+        if self._drag_offset is not None:
+            self._drag_offset = None
+            self.moved.emit(self.x(), self.y())
+            event.accept()

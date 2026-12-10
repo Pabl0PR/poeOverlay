@@ -12,6 +12,7 @@ muestra tus notas.
 - [Uso](#uso)
 - [Formato de la ruta](#formato-de-la-ruta)
 - [Notas y etiquetas](#notas-y-etiquetas)
+- [Ventana de nivel](#ventana-de-nivel)
 - [Hotkeys](#hotkeys)
 - [Configuración](#configuración)
 - [Nombres e ids de zona](#nombres-e-ids-de-zona)
@@ -59,7 +60,10 @@ El overlay muestra:
 - una vista previa del paso siguiente,
 - un aviso naranja si estás fuera de ruta y uno rojo si la ruta tiene errores.
 
-Solo se ve mientras PoE2 es la ventana activa, no captura clics y nunca toma el foco.
+Debajo va la [ventana de nivel](#ventana-de-nivel): si vas underlevel, normal u
+overlevel para la zona, las zonas buenas de exp y las armas nuevas del vendor.
+
+Solo se ven mientras PoE2 es la ventana activa, no capturan clics y nunca toman el foco.
 
 ## Formato de la ruta
 
@@ -168,6 +172,86 @@ etiquetas:
 Las etiquetas que no aparecen en esa lista se muestran. El color de cada una
 se cambia en `colores_etiquetas`.
 
+## Ventana de nivel
+
+Segunda ventana, pegada bajo la de ruta (la sigue al moverla y al cambiar de
+alto). Los datos salen de las guías de GuyThatDies
+([exp](https://mobalytics.gg/poe-2/profile/guythatdies/guides/how-to-campaign-exp),
+[armas](https://mobalytics.gg/poe-2/guides/campaign-martial-weapon-crafting)) y
+están en `guia_nivel.yaml`, editable y recargado en caliente como la ruta.
+
+**Nivel del personaje.** Sale de las líneas de subida de nivel de `Client.txt`:
+
+```
+... [INFO Client 28692] : Nombre (Monk) is now level 16
+... [INFO Client 15064] : Nombre (Monje) es ahora nivel 8
+```
+
+No se exige una frase concreta (cambia con el idioma), solo la forma: mensaje
+del sistema, nombre, clase entre paréntesis y un número al final. El chat no
+puede imitarla. Reglas, pensadas para jugar en solitario:
+
+- El personaje activo es **el último que sube de nivel** (el log también apunta
+  las subidas de otros jugadores de la instancia y no dice con cuál has entrado).
+- Entrar en The Riverbank (`G1_1`) con una semilla nueva es un personaje nuevo:
+  nivel 1. Reentrar tras morir repite semilla y no cambia nada.
+- Al arrancar se busca hacia atrás en el log la última subida de nivel (o
+  entrada a The Riverbank) y se aplica si es posterior a lo guardado en
+  `progreso.json`.
+- `nivel_mas` / `nivel_menos` corrigen el nivel a mano.
+
+**Penalización de exp.** Un monstruo da toda su exp si está a
+`3 + nivel // 16` niveles o menos del personaje. Por cada nivel fuera de ese
+margen (`d`), la exp se multiplica por `((nivel + 5) / (nivel + 5 + d^2.5))^1.3`.
+El nivel de monstruo que se usa es el de la zona, que el log da en cada entrada
+(`Generating level N`), así que las zonas cuyo nivel depende del orden en que
+las haces se calculan bien.
+
+**Veredicto.** Con el nivel de entrada de la zona en la guía (`nivel`) y el de
+salida (el de entrada de la siguiente zona del acto o, en la última, `fin`):
+
+| Veredicto | Cuándo |
+| --- | --- |
+| `UNDERLEVEL` | te falta 1 nivel o más para el de entrada |
+| `OVERLEVEL` | superas en 1 nivel o más el de salida |
+| `NORMAL` | el resto |
+
+En las zonas de campaña que la guía no lista (o sin `nivel`), la referencia es
+el nivel mínimo sin penalización en esa zona («mín» en la ventana). En
+ciudades, hideouts y mapas no hay veredicto.
+
+**Armas.** Cada tipo de arma tiene en `guia_nivel.yaml` el nivel de cada base
+nueva. Al alcanzarlo sale «Nuevas armas en el vendor» y se queda hasta que
+entras en una ciudad y vuelves a salir. Con `nivel.arma: auto` el tipo se
+deduce de la clase del log con la tabla `clases` del mismo archivo (incluye
+ascendencias y nombres en español).
+
+Formato de `guia_nivel.yaml` (comentado dentro del archivo):
+
+```yaml
+actos:
+  - nombre: "Acto 2"
+    ids: "G2_*"                 # patrón de los ids del acto
+    fin: 28.5                   # nivel al terminarlo
+    zonas:                      # en el orden de la guía
+      - id: "G2_3*"             # id interno (admite * y ?) o zona: "Nombre"
+        zona: "The Halani Gates"
+        nivel: 17               # nivel recomendado al entrar
+        exp: buena              # buena | mala (opcional)
+        nota: "..."             # opcional
+armas:
+  bow:
+    nombre: "arco"
+    bases:
+      - { nivel: 16, base: "Recurve Bow", clave: true, nota: "..." }
+clases:
+  ranger: bow
+  bruja: ninguna                # sin avisos de armas
+```
+
+Los errores de este archivo salen con archivo, línea y motivo, en la consola y
+en la propia ventana, y se sigue con la última versión válida.
+
 ## Hotkeys
 
 Se cambian en `config.yaml`, sección `hotkeys`.
@@ -180,6 +264,9 @@ Se cambian en `config.yaml`, sección `hotkeys`.
 | `reiniciar_ruta` | `ctrl+alt+shift+r` | Vuelve al paso 1 (sin confirmación). |
 | `recargar_ruta` | `ctrl+alt+l` | Vuelve a leer el archivo de la ruta. |
 | `modo_edicion` | `ctrl+alt+m` | Activa/desactiva mover la ventana con el ratón. La posición se guarda en `config.yaml`. |
+| `mostrar_ocultar_nivel` | `ctrl+alt+n` | Muestra u oculta solo la ventana de nivel. |
+| `nivel_mas` | `ctrl+alt+up` | Sube 1 el nivel del personaje (corrección a mano). |
+| `nivel_menos` | `ctrl+alt+down` | Baja 1 el nivel del personaje. |
 
 - Formato: modificadores (`ctrl`, `alt`, `shift`, `win`) y una tecla, unidos con `+`.
   Teclas: letras, números, `f1`-`f24`, `left`/`right`/`up`/`down`, `pageup`/`pagedown`,
@@ -212,6 +299,9 @@ reiniciar el overlay.
 | `hotkeys` | Ver [Hotkeys](#hotkeys). |
 | `etiquetas`, `colores_etiquetas` | Ver [Notas y etiquetas](#notas-y-etiquetas). |
 | `zonas_neutrales` | Patrones de id de las zonas que nunca dan aviso de fuera de ruta. Por defecto `*_town` y `Hideout*`. |
+| `nivel.mostrar` | `false` para no mostrar la [ventana de nivel](#ventana-de-nivel). |
+| `nivel.guia` | Archivo de la guía de nivel (por defecto `guia_nivel.yaml`, junto a `config.yaml`). |
+| `nivel.arma` | `auto` (según la clase del personaje), un tipo de arma de la guía (`bow`, `crossbow`, `quarterstaff`...) o `ninguna`. |
 
 Las medidas van en píxeles de Windows, es decir, ya escaladas con el zoom de
 pantalla (con el 150 % que tienes, `ancho: 460` son 690 píxeles reales).
@@ -256,13 +346,15 @@ En otra, el simulador:
 En modo interactivo eliges zona por número y tienes comandos para reentrar
 (`r`), ir a la ciudad (`c`), simular un inicio de sesión (`login`), una línea
 de chat, vaciar el archivo (`truncar`)... Con `--demo` reproduce solo una
-sesión real con reentradas, vueltas a la ciudad y revisitas.
+sesión real con reentradas, vueltas a la ciudad y revisitas. Para la ventana de
+nivel: `nuevo [clase]` crea un personaje en The Riverbank y `nivel [n]` lo sube
+de nivel.
 
 La prueba usa el mismo `progreso.json` que tu partida: al terminar, reinicia la
 ruta o vuelve a tu paso con los hotkeys.
 
 Tests automáticos (parser, lectura del log, lógica de avance, formato de la
-ruta, configuración y ventana):
+ruta, configuración, nivel y ventanas):
 
 ```powershell
 .\.venv\Scripts\python.exe -m pip install -r requirements-dev.txt
@@ -280,8 +372,8 @@ ventana activa cada vez que cambia).
 
 Opcional. `empaquetar_exe.bat` instala PyInstaller en `.venv` y genera
 `dist\PoE2Overlay.exe` (un solo archivo, sin consola), con una copia de
-`config.yaml` y `ruta_ejemplo.yaml` al lado. El `.exe` usa el `config.yaml`, la
-ruta y el `progreso.json` de **su propia carpeta**. Se cierra desde el icono P2
+`config.yaml`, `ruta_ejemplo.yaml` y `guia_nivel.yaml` al lado. El `.exe` usa el
+`config.yaml`, la ruta, la guía de nivel y el `progreso.json` de **su propia carpeta**. Se cierra desde el icono P2
 junto al reloj.
 
 ## Comprobaciones en el juego
@@ -305,6 +397,10 @@ Lo que no se puede probar sin el juego abierto:
    abre el overlay: conserva posición y paso.
 8. **Editar en caliente.** Con el juego abierto, guarda la ruta con un error a
    propósito: sale el mensaje con la línea. Arréglalo y se recarga solo.
+9. **Nivel.** Crea un personaje: la ventana de nivel pasa a nivel 1 en The
+   Riverbank y sube contigo. El nivel de zona que muestra coincide con el del
+   juego y, al llegar al nivel de una base de arma, sale el aviso del vendor y
+   se va tras pasar por la ciudad.
 
 ## Qué toca y qué no
 
@@ -323,9 +419,11 @@ Lo que no se puede probar sin el juego abierto:
 | `GUIA_DE_USO.md`, `docs/` | Guía de uso para quien solo quiere usarlo, y sus capturas. |
 | `config.yaml` | Configuración. |
 | `ruta_ejemplo.yaml` | Ejemplo de formato de la ruta. |
-| `progreso.json` | Progreso guardado (se crea solo). |
+| `guia_nivel.yaml` | Niveles recomendados por zona, zonas buenas de exp y armas por nivel. |
+| `progreso.json` | Progreso guardado: paso, zona y personaje (se crea solo). |
 | `poe_overlay/log_parser.py`, `log_tailer.py` | Lectura de `Client.txt` y detección de zonas. |
 | `poe_overlay/route.py`, `tracker.py` | Formato de la ruta y lógica de avance. |
+| `poe_overlay/leveling.py`, `level_window.py` | Lógica de nivel (exp, guía, personaje, armas) y su ventana. |
 | `poe_overlay/overlay.py`, `app.py`, `hotkeys.py`, `winutil.py` | Ventana, coordinación, hotkeys y utilidades de Windows. |
 | `poe_overlay/config.py`, `state.py`, `yaml_lines.py` | Configuración, progreso y errores de YAML con línea. |
 | `tools/simulador.py`, `tools/zonas_del_log.py` | Simulador y listado de zonas del log. |

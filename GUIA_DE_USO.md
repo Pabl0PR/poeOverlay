@@ -7,7 +7,11 @@ instala, cómo se usa y cómo escribir **tu propia guía** de campaña.
 estás, qué tienes que hacer ahora y a dónde vas después, siguiendo una lista de
 pasos que escribes tú.
 
-**Qué no es.** No trae ninguna guía hecha: los pasos los pones tú. Tampoco toca
+Debajo lleva una segunda ventana, la **ventana de nivel**, que te dice si vas
+por debajo, bien o por encima de nivel para la zona, cuáles son las zonas buenas
+de experiencia y cuándo hay armas nuevas en el vendor.
+
+**Qué no es.** No trae ninguna guía de pasos hecha: los pasos los pones tú. Tampoco toca
 el juego: solo lee el archivo de registro `Client.txt`, no envía teclas ni
 clics, no lee la memoria del juego y no se conecta a internet.
 
@@ -146,6 +150,71 @@ Cuando algo no cuadra aparecen avisos al final:
 - **Rojo:** tu guía tiene un error de escritura. Indica el archivo, la línea y
   el motivo. Mientras lo arreglas, sigue usando la última versión que estaba bien.
 
+### La ventana de nivel
+
+Va pegada debajo de la ventana de pasos y no hay que configurar nada para que
+funcione. Trae cargados los niveles recomendados y las zonas buenas de
+experiencia de la guía de campaña de GuyThatDies, y los niveles a los que sale
+cada arma.
+
+![La ventana de nivel](docs/overlay_nivel.png)
+
+De arriba abajo:
+
+1. **El veredicto**, comparando tu nivel con la zona en la que estás:
+
+   | Ves | Significa |
+   | --- | --- |
+   | **▼ UNDERLEVEL −2** (rojo) | Te faltan 2 niveles para el nivel con el que la guía entra en esta zona. Mata más antes de seguir. |
+   | **● NORMAL** (verde) | Vas al ritmo de la guía. |
+   | **▲ OVERLEVEL +2** (azul) | Llevas 2 niveles más de los que la guía tiene al salir de esta zona. Puedes saltarte monstruos. |
+
+   Al lado, en pequeño: tu clase y nivel, el tramo de la guía (`guía 17→18` =
+   entra con 17 y sale con 18) y el nivel de la zona. Si pone `mín` en lugar de
+   `guía`, la guía no dice nada de esa zona y se usa el nivel mínimo con el que
+   no pierdes experiencia.
+2. **La barra de niveles.** Cada casilla es un nivel de personaje. El color dice
+   cuánta experiencia recibirías con ese nivel en esta zona: verde, toda;
+   amarillo, naranja y rojo, cada vez menos. La casilla con borde blanco eres
+   tú y la marca dorada de debajo es el tramo de la guía.
+3. **La experiencia que recibes ahora:** «Exp completa» o, si hay penalización,
+   el porcentaje que te llega.
+4. **★ Buena zona de exp** cuando estás en una de las zonas que la guía
+   recomienda para subir de nivel (y **✖ Poca exp aquí** en las que recomienda
+   pasar de largo).
+5. **⚒ Nuevas armas en el vendor** cuando alcanzas el nivel de una base nueva de
+   tu arma. El aviso se queda hasta que pasas por una ciudad y vuelves a salir.
+   Debajo, cuál es la próxima arma y cuántos niveles faltan.
+6. **El nivel con el que deberías acabar el acto.**
+
+En las ciudades y en tu hideout no hay veredicto ni barra (no hay nada que
+matar): solo tu nivel y los avisos de armas.
+
+**Cómo sabe tu nivel.** El juego apunta cada subida de nivel en `Client.txt`
+(«Nombre (Monk) is now level 16») y de ahí sale también tu clase, que decide de
+qué arma se te avisa (Monk, bastón; Mercenary, ballesta; Ranger, arco...). Por eso:
+
+- Un personaje nuevo se detecta solo al entrar en The Riverbank: nivel 1.
+- Si abres el overlay con un personaje que ya tenías, busca en el registro su
+  última subida de nivel.
+- Se sigue **al último personaje que sube de nivel**. Si juegas en grupo, las
+  subidas de tus compañeros también cuentan y el nivel puede bailar.
+- Si alguna vez el nivel no es el tuyo, corrígelo con `Ctrl+Alt+↑` y
+  `Ctrl+Alt+↓` (o desde el icono P2). Se arregla solo en tu siguiente subida.
+
+**Cambiarla.** En `config.yaml`, sección `nivel`:
+
+| Opción | Para qué sirve | Valores |
+| --- | --- | --- |
+| `mostrar` | Con `false`, la ventana de nivel no aparece. | `true` o `false` |
+| `arma` | De qué arma se te avisa. | `auto` (según tu clase), un tipo (`bow`, `crossbow`, `quarterstaff`, `spear`, `dagger`, `talisman`, `two_hand_mace`...) o `ninguna` |
+| `guia` | El archivo con los niveles y las armas. | Por defecto `guia_nivel.yaml` |
+
+Los números están en `guia_nivel.yaml`, explicado dentro del propio archivo:
+puedes cambiar el nivel recomendado de una zona, marcar otras zonas como buenas
+o corregir el nivel de un arma. Se recarga solo al guardarlo y, si te equivocas
+al escribir, la ventana te dice la línea.
+
 ### Cómo avanza
 
 Cada vez que entras en una zona, el overlay hace **una** de estas cosas:
@@ -176,6 +245,8 @@ Funcionan solo mientras el juego es la ventana activa.
 | `Ctrl+Alt+M` | Modo edición: mover la ventana con el ratón (púlsalo otra vez para terminar) |
 | `Ctrl+Alt+L` | Recargar la guía |
 | `Ctrl+Alt+Mayús+R` | Reiniciar la guía: vuelve al paso 1, **sin pedir confirmación** |
+| `Ctrl+Alt+N` | Mostrar u ocultar solo la ventana de nivel |
+| `Ctrl+Alt+↑` / `Ctrl+Alt+↓` | Corregir a mano el nivel del personaje (+1 / −1) |
 
 Se cambian en la sección `hotkeys` de `config.yaml`. Por ejemplo, para pasar de
 paso con F9 y quitar el atajo de recargar:
@@ -201,7 +272,8 @@ A tener en cuenta:
 
 **Mover:** pulsa `Ctrl+Alt+M`. La ventana muestra un borde azul discontinuo y
 el texto «MODO EDICIÓN». Arrástrala con el ratón a donde quieras y vuelve a
-pulsar `Ctrl+Alt+M`. La posición se guarda sola.
+pulsar `Ctrl+Alt+M`. La posición se guarda sola. La ventana de nivel no se
+arrastra: va siempre pegada debajo de la de pasos y la sigue.
 
 ![Modo edición](docs/overlay_edicion.png)
 
@@ -450,6 +522,20 @@ revisa el orden de los pasos en esa parte de tu guía y los casos del apartado 7
 El nombre de la zona en tu guía no coincide con el del juego (una letra, un
 artículo, el idioma). Compáralo con la primera línea del overlay, o usa `id:`.
 
+**La ventana de nivel pone «Nivel ?» o un nivel que no es el mío.**
+El nivel solo se sabe cuando el juego lo apunta: al subir de nivel o al crear
+un personaje. Sube un nivel o ajústalo con `Ctrl+Alt+↑` y `Ctrl+Alt+↓`. Si
+juegas en grupo, cuentan también las subidas de tus compañeros.
+
+**No me avisa de armas, o me avisa de un arma que no uso.**
+El arma se deduce de tu clase. Para fijarla, pon por ejemplo `arma: crossbow`
+en la sección `nivel` de `config.yaml`. Las clases de hechizos (Witch,
+Sorceress) no tienen avisos de armas.
+
+**La ventana de nivel me estorba.**
+`Ctrl+Alt+N` la oculta; para quitarla del todo, `mostrar: false` en la sección
+`nivel` de `config.yaml`.
+
 **La letra es muy pequeña o la ventana tapa algo.**
 Cambia `tam_fuente` y `ancho`, y muévela con `Ctrl+Alt+M` (apartado 6).
 
@@ -463,7 +549,8 @@ Ya hay uno abierto: búscalo en el icono P2 junto al reloj.
 
 ## 9. Compartir el overlay o tu guía
 
-**Tu guía** es solo el archivo `mi_ruta.yaml`. Quien la reciba la copia en su
+**Tu guía** es solo el archivo `mi_ruta.yaml` (y `guia_nivel.yaml` si has
+cambiado los niveles). Quien la reciba la copia en su
 carpeta del overlay y pone su nombre en la línea `ruta:` de `config.yaml`. Si
 esa persona juega en otro idioma, los pasos escritos con `zona:` no le
 coincidirán: para guías que vayas a compartir, usa `id:`.

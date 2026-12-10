@@ -33,6 +33,10 @@ ZONES = [
     ("G1_9", "Tomb of the Consort", 8),
     ("G1_8", "Mausoleum of the Praetor", 9),
     ("G1_11", "Hunting Grounds", 10),
+    ("G2_town", "The Ardura Caravan", 32),
+    ("G2_1", "Vastiri Outskirts", 16),
+    ("G2_3", "The Halani Gates", 20),
+    ("G2_4_3", "Buried Shrines", 23),
     ("HideoutCanal", "Canal Hideout", 65),
     ("G3_5", "Chimeral Wetlands", 36),
 ]
@@ -67,7 +71,10 @@ class LogWriter:
         self.pid = pid
         self._t0 = time.monotonic()
         self._seeds: dict[str, int] = {}
+        self._characters = 0
         self.current: tuple[str, str, int] | None = None
+        #: Personaje de prueba: nombre, clase y nivel (para las subidas de nivel).
+        self.character = ["Simulado", "Monk", 1]
         self.path.parent.mkdir(parents=True, exist_ok=True)
         self.path.touch(exist_ok=True)
 
@@ -112,6 +119,24 @@ class LogWriter:
     def chat(self, text: str) -> None:
         self.write(self._line("INFO", "3ef2336d", f"#Simulador: {text}"))
 
+    def level_up(self, level: int | None = None, name: str | None = None, character_class: str | None = None) -> int:
+        """Subida de nivel del personaje de prueba (al nivel indicado o al siguiente)."""
+        if name:
+            self.character[0] = name
+        if character_class:
+            self.character[1] = character_class
+        self.character[2] = level if level is not None else self.character[2] + 1
+        name, character_class, level = self.character
+        self.write(self._line("INFO", "3ef2336d", f": {name} ({character_class}) is now level {level}"))
+        return level
+
+    def new_character(self, character_class: str = "Monk") -> None:
+        """Personaje nuevo: una instancia nueva de The Riverbank (otra semilla), a nivel 1."""
+        self._characters += 1
+        self.character = [f"Simulado{self._characters}", character_class, 1]
+        self._seeds["G1_1"] = 2_000_000_000 + self._characters
+        self.enter(*BY_ID["G1_1"])
+
     def truncate(self) -> None:
         with open(self.path, "wb"):
             pass
@@ -126,6 +151,8 @@ HELP = """Comandos:
   mapa                   escribe un «[SCENE] Set Source [Act 1]» (no es una zona)
   sin-nombre <id> <nivel>  zona cuyo nombre no llega (el overlay sigue con el id a los 3 s)
   chat <texto>           línea de chat (no debe afectar al overlay)
+  nivel [n]              el personaje sube de nivel (al siguiente, o al nivel n)
+  nuevo [clase]          personaje nuevo en The Riverbank, a nivel 1 (clase: Monk, Ranger...)
   truncar                vacía el archivo, como si se hubiera borrado el log
   lista                  vuelve a mostrar las zonas
   q                      salir"""
@@ -179,6 +206,15 @@ def interactive(writer: LogWriter) -> None:
             writer.enter(parts[0], None, int(parts[1]))
         elif command == "chat":
             writer.chat(rest or "hola")
+        elif command == "nivel":
+            if rest and not rest.isdigit():
+                print("Uso: nivel [n]")
+                continue
+            level = writer.level_up(int(rest) if rest else None)
+            print(f"  -> {writer.character[0]} ({writer.character[1]}) sube a nivel {level}")
+            continue
+        elif command == "nuevo":
+            writer.new_character(rest or "Monk")
         elif command == "truncar":
             writer.truncate()
         elif command in ("lista", "?", "ayuda"):

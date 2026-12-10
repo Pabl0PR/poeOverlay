@@ -88,6 +88,38 @@ class LogTailer:
         return [_decode(p) for p in parts]
 
 
+def iter_chunks_backwards(path: str | os.PathLike, chunk_size: int = 4 * 1024 * 1024):
+    """Recorre el archivo del final al principio en trozos de líneas enteras
+    (solo lectura). Cada trozo es ``bytes``; el primero que se entrega es el
+    final del archivo. Sirve para buscar "lo último que pasó" sin leer un log
+    de cientos de megas entero. Si el archivo no se puede leer, no entrega nada.
+    """
+    try:
+        fh = open(path, "rb")
+    except OSError:
+        return
+    with fh:
+        try:
+            fh.seek(0, os.SEEK_END)
+            pos = fh.tell()
+            head = b""  # principio de línea que quedó cortado en el trozo anterior
+            while pos > 0:
+                size = min(chunk_size, pos)
+                pos -= size
+                fh.seek(pos)
+                data = fh.read(size) + head
+                if pos > 0:
+                    cut = data.find(b"\n")
+                    if cut < 0:  # una sola línea más larga que el trozo: se sigue acumulando
+                        head = data
+                        continue
+                    head, data = data[:cut], data[cut + 1:]
+                if data:
+                    yield data
+        except OSError:
+            return
+
+
 def read_tail_lines(path: str | os.PathLike, max_bytes: int = 512 * 1024) -> list[str]:
     """Líneas completas de los últimos ``max_bytes`` del archivo (solo lectura).
 

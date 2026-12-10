@@ -15,10 +15,11 @@ if errorlevel 1 goto :fail
 rem El .exe busca config.yaml y la ruta en su misma carpeta. No se pisan si ya existen.
 if not exist "dist\config.yaml" copy /y "config.yaml" "dist\" >nul
 if not exist "dist\ruta_ejemplo.yaml" copy /y "ruta_ejemplo.yaml" "dist\" >nul
+if not exist "dist\guia_nivel.yaml" copy /y "guia_nivel.yaml" "dist\" >nul
 
 echo.
 echo Listo: dist\PoE2Overlay.exe
-echo Junto a el estan config.yaml y ruta_ejemplo.yaml: el .exe usa los de su propia carpeta.
+echo Junto a el estan config.yaml, ruta_ejemplo.yaml y guia_nivel.yaml: el .exe usa los de su propia carpeta.
 if not defined NO_PAUSE pause
 exit /b 0
 

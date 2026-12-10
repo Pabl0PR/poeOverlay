@@ -24,6 +24,9 @@ DEFAULT_HOTKEYS = {
     "reiniciar_ruta": "ctrl+alt+shift+r",
     "recargar_ruta": "ctrl+alt+l",
     "modo_edicion": "ctrl+alt+m",
+    "nivel_mas": "ctrl+alt+up",
+    "nivel_menos": "ctrl+alt+down",
+    "mostrar_ocultar_nivel": "ctrl+alt+n",
 }
 
 DEFAULT_TAG_COLORS = {
@@ -38,13 +41,16 @@ FALLBACK_TAG_COLOR = "#d2a8ff"
 
 _ROOT_KEYS = (
     "client_txt", "ruta", "titulo_ventana_juego", "ventana", "hotkeys",
-    "etiquetas", "colores_etiquetas", "zonas_neutrales",
+    "etiquetas", "colores_etiquetas", "zonas_neutrales", "nivel",
 )
 _WINDOW_KEYS = (
     "x", "y", "ancho", "tam_fuente", "fuente", "opacidad", "opacidad_fondo",
     "mostrar_id_zona", "solo_con_juego_activo",
 )
+_LEVEL_KEYS = ("mostrar", "guia", "arma")
 _COLOR = re.compile(r"^#[0-9a-fA-F]{6}$")
+#: Guía de nivel que se usa si «nivel.guia» no dice otra cosa.
+DEFAULT_LEVEL_GUIDE = "guia_nivel.yaml"
 
 
 @dataclass
@@ -61,6 +67,16 @@ class WindowConfig:
 
 
 @dataclass
+class LevelConfig:
+    """Ventana de nivel (la que va debajo de la de ruta)."""
+
+    enabled: bool = True
+    guide_path: Path = field(default_factory=Path)
+    #: «auto» (según la clase del personaje), «ninguna» o un tipo de arma de la guía.
+    weapon: str = "auto"
+
+
+@dataclass
 class Config:
     path: Path
     client_txt: Path
@@ -72,6 +88,7 @@ class Config:
     tags: dict[str, bool] = field(default_factory=dict)
     tag_colors: dict[str, str] = field(default_factory=lambda: dict(DEFAULT_TAG_COLORS))
     neutral_zones: list[str] = field(default_factory=lambda: list(DEFAULT_NEUTRAL))
+    level: LevelConfig = field(default_factory=LevelConfig)
 
     def tag_enabled(self, tag: str) -> bool:
         """Las etiquetas que no aparecen en la configuración están activas."""
@@ -200,6 +217,22 @@ def parse_config(text: str, path: Path) -> Config:
             if items is not None:
                 patterns = [yl.text(item, problems, "un elemento de «zonas_neutrales»") for item in items]
                 config.neutral_zones = [p for p in patterns if p]
+
+    config.level.guide_path = folder / DEFAULT_LEVEL_GUIDE
+    if "nivel" in top and not yl.is_null(top["nivel"][1]):
+        items = yl.mapping(top["nivel"][1], problems, "«nivel»", allowed=_LEVEL_KEYS) or {}
+        if "mostrar" in items:
+            value = yl.boolean(items["mostrar"][1], problems, "«nivel.mostrar»")
+            if value is not None:
+                config.level.enabled = value
+        if "guia" in items:
+            value = yl.text(items["guia"][1], problems, "«nivel.guia»")
+            if value:
+                config.level.guide_path = _expand(value, folder)
+        if "arma" in items:
+            value = yl.text(items["arma"][1], problems, "«nivel.arma»")
+            if value:
+                config.level.weapon = value
 
     if problems:
         problems.items.sort(key=lambda p: p.line or 0)

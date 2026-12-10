@@ -1,0 +1,568 @@
+# ============================================================================
+#  Guía de nivel para la ventana de nivel del overlay
+#
+#  Fuentes (GuyThatDies, en Mobalytics):
+#    - Exp:   https://mobalytics.gg/poe-2/profile/guythatdies/guides/how-to-campaign-exp
+#    - Armas: https://mobalytics.gg/poe-2/guides/campaign-martial-weapon-crafting
+#  Los niveles de las bases de arma salen de poe2db.tw (diciembre de 2026).
+#
+#  Este archivo se recarga solo cada vez que lo guardas, igual que la ruta.
+#  Puedes cambiar cualquier número o texto, o añadir zonas, armas y clases.
+# ============================================================================
+
+nombre: "GuyThatDies: exp y armas de campaña"
+
+# ----------------------------------------------------------------------------
+#  ACTOS Y ZONAS
+#
+#  Cada zona:
+#    id:    id interno de la zona (admite «*» y «?»: "G2_3*" vale por G2_3 y G2_3a)
+#    zona:  nombre visible (solo informativo si hay «id»; si no hay «id», se
+#           reconoce la zona por este nombre)
+#    nivel: nivel recomendado AL ENTRAR (admite decimales: 15.5 = medio nivel 15)
+#    exp:   buena | mala      (opcional)
+#    nota:  texto que se muestra al estar en la zona (opcional)
+#
+#  El orden importa: el nivel con el que «deberías salir» de una zona es el de
+#  entrada de la siguiente zona con «nivel» de la lista (o «fin» en la última).
+#    - Vas UNDERLEVEL si te falta 1 nivel o más para el de entrada.
+#    - Vas OVERLEVEL si pasas en 1 nivel o más el de salida.
+#  En las zonas de campaña que no estén aquí (o sin «nivel») se usa como
+#  referencia el nivel mínimo que no tiene penalización de exp en esa zona.
+# ----------------------------------------------------------------------------
+actos:
+  - nombre: "Acto 1"
+    ids: "G1_*"
+    fin: 13
+    nota: "14 si quieres gemas de habilidad de nivel 5"
+    zonas:
+      - id: G1_1
+        zona: "The Riverbank"
+        exp: mala
+        nota: "No mates nada: ve directo a The Red Vale"
+      - id: G1_2
+        zona: "Clearfell"
+        exp: mala
+        nota: "No mates nada: ve directo a The Red Vale"
+      - id: G1_4
+        zona: "The Grelwood"
+        nivel: 2
+        exp: mala
+        nota: "No mates nada: ve directo a The Red Vale"
+      - id: G1_5
+        zona: "The Red Vale"
+        nivel: 2
+        exp: buena
+        nota: "Abre todos los Refined Arms: sale al menos un arma de cada tipo"
+      - id: G1_6
+        zona: "The Grim Tangle"
+        nivel: 4
+      - id: G1_7
+        zona: "Cemetery of the Eternals"
+        nivel: 5
+        exp: buena
+      - id: G1_9
+        zona: "Tomb of the Consort"
+        nivel: 6
+        exp: buena
+      - id: G1_8
+        zona: "Mausoleum of the Praetor"
+        nivel: 7
+      - id: G1_11
+        zona: "Hunting Grounds"
+        nivel: 7
+        exp: buena
+      - id: G1_12
+        zona: "Freythorn"
+        nivel: 8
+      - id: G1_13_1
+        zona: "Ogham Farmlands"
+        nivel: 9
+      - id: G1_13_2
+        zona: "Ogham Village"
+        nivel: 10
+        nota: "Coge la Blank Rune y el Artificer's Orb junto a las Smithing Tools"
+      - id: G1_14
+        zona: "The Manor Ramparts"
+        nivel: 11
+        exp: buena
+        nota: "Pack mágico garantizado junto a la support gem garantizada"
+      - id: G1_15
+        zona: "Ogham Manor"
+        nivel: 12
+
+  - nombre: "Acto 2"
+    ids: "G2_*"
+    fin: 28.5
+    nota: "vigila el nivel desde Buried Shrines"
+    zonas:
+      - id: G2_1
+        zona: "Vastiri Outskirts"
+        nivel: 13
+      - id: G2_10_1
+        zona: "Mawdun Quarry"
+        nivel: 14
+      - id: G2_10_2
+        zona: "Mawdun Mine"
+        nivel: 15.5
+      - id: G2_2
+        zona: "Traitor's Passage"
+        nivel: 16
+      - id: "G2_3*"
+        zona: "The Halani Gates"
+        nivel: 17
+      - id: G2_5_1
+        zona: "Mastodon Badlands"
+        nivel: 18
+      - id: G2_5_2
+        zona: "The Bone Pits"
+        nivel: 19
+      - id: G2_4_1
+        zona: "Keth"
+        nivel: 19.5
+      - id: G2_4_2
+        zona: "The Lost City"
+        nivel: 20
+      - id: G2_4_3
+        zona: "Buried Shrines"
+        nivel: 21
+        exp: buena
+        nota: "Packs mágicos garantizados en los puentes"
+      - id: G2_6
+        zona: "Valley of the Titans"
+        nivel: 22
+      - id: G2_7
+        zona: "The Titan Grotto"
+        nivel: 23
+      - id: G2_8
+        zona: "Deshar"
+        nivel: 24
+        exp: buena
+        nota: "Artificer's Orb garantizado en un muro exterior, cerca de la entrada"
+      - id: G2_9_1
+        zona: "Path of Mourning"
+        nivel: 25
+      - id: G2_9_2
+        zona: "The Spires of Deshar"
+        nivel: 25
+        exp: buena
+        nota: "Lo ideal sería 26, pero casi nadie llega: con 25 vale"
+      - id: G2_12_1
+        zona: "The Dreadnought"
+        nivel: 26
+        exp: buena
+      - id: G2_12_2
+        zona: "Dreadnought Vanguard"
+        exp: buena
+
+  - nombre: "Acto 3"
+    ids: "G3_*"
+    fin: 41
+    nota: "a nivel 32 el margen sin penalización sube a 5 niveles"
+    zonas:
+      - id: G3_1
+        zona: "Sandswept Marsh"
+        nivel: 28.5
+        nota: "Sal de aquí con nivel 29"
+      - id: G3_3
+        zona: "Jungle Ruins"
+        nivel: 29
+        nota: "Entre Jungle Ruins y The Venom Crypts tienes que llegar a nivel 30"
+      - id: G3_4
+        zona: "The Venom Crypts"
+        nivel: 29
+        nota: "Entre Jungle Ruins y The Venom Crypts tienes que llegar a nivel 30"
+      - id: G3_2_1
+        zona: "Infested Barrens"
+        nivel: 30
+        nota: "Al terminarla deberías tener nivel 31"
+      - id: G3_7
+        zona: "The Azak Bog"
+        exp: buena
+        nota: "Limpia la zona abierta del buff de fuego y rareza, reinicia en el checkpoint y repite"
+
+  - nombre: "Acto 4"
+    ids: "G4_*"
+    fin: 48
+    zonas:
+      - id: G4_2_1
+        zona: "Kedge Bay"
+        nivel: 40
+      - id: G4_1_1
+        zona: "Isle of Kin"
+        nivel: 41
+        exp: buena
+        nota: "Greater Rune garantizada de The Blind Beast"
+      - id: G4_1_2
+        zona: "Volcanic Warrens"
+        nivel: 41
+      - id: G4_3_1
+        zona: "Whakapanu Island"
+        nivel: 42
+      - id: G4_3_2
+        zona: "Singing Caverns"
+        nivel: 42
+      - id: G4_5_1
+        zona: "Abandoned Prison"
+        nivel: 42
+      - id: G4_5_2
+        zona: "Solitary Confinement"
+        nivel: 42
+      - id: G4_7
+        zona: "Shrike Island"
+        nivel: 43
+      - id: G4_4_1
+        zona: "Eye of Hinekora"
+        nivel: 44
+      - id: G4_4_2
+        zona: "Halls of the Dead"
+        nivel: 44
+      - id: "G4_8?"
+        zona: "Arastas"
+        nivel: 46
+      - id: G4_10
+        zona: "The Excavation"
+        nivel: 46
+        exp: buena
+      - id: "G4_11_1?"
+        zona: "Ngakanu"
+        nivel: 47
+      - id: G4_11_2
+        zona: "Heart of the Tribe"
+        nivel: 47
+
+# ----------------------------------------------------------------------------
+#  ARMAS
+#
+#  Para cada tipo de arma, el nivel al que aparece cada base nueva. Al llegar
+#  a ese nivel sale «Nuevas armas en el vendor» y se queda hasta que pasas por
+#  una ciudad y vuelves a salir.
+#    clave: true -> arma en la que la guía gasta la currency (esencia o Regal,
+#                   Exalted hasta 3 prefijos de daño, runas y Whetstones)
+#    nota:       -> texto extra del aviso (opcional)
+#  El vendor se renueva cada vez que subes de nivel: si no tiene nada bueno,
+#  sube un nivel y vuelve a mirar.
+# ----------------------------------------------------------------------------
+armas:
+  bow:
+    nombre: "arco"
+    bases:
+      - { nivel: 5, base: "Shortbow", nota: "sale de los Refined Arms de The Red Vale; si no, vendor tras The Rust King" }
+      - { nivel: 11, base: "Warden Bow", nota: "mira el vendor ya a nivel 10" }
+      - { nivel: 16, base: "Recurve Bow", clave: true, nota: "arma del Acto 2: craftéala a tope, te lleva hasta nivel 33" }
+      - { nivel: 22, base: "Composite Bow" }
+      - { nivel: 28, base: "Dualstring Bow" }
+      - { nivel: 33, base: "Cultist Bow", clave: true, nota: "arma del Acto 3: mismo proceso, con esencias normales (no Lesser)" }
+      - { nivel: 39, base: "Zealot Bow" }
+      - { nivel: 45, base: "Artillery Bow", clave: true, nota: "arma del Acto 4 en adelante" }
+      - { nivel: 50, base: "Tribal Bow" }
+      - { nivel: 52, base: "Greatbow" }
+      - { nivel: 56, base: "Double Limb Bow" }
+      - { nivel: 65, base: "Heavy Bow" }
+
+  crossbow:
+    nombre: "ballesta"
+    bases:
+      - { nivel: 4, base: "Tense Crossbow", nota: "sale de los Refined Arms de The Red Vale; si no, vendor tras The Rust King" }
+      - { nivel: 10, base: "Sturdy Crossbow" }
+      - { nivel: 16, base: "Varnished Crossbow", clave: true, nota: "arma del Acto 2: craftéala a tope, te lleva hasta nivel 33" }
+      - { nivel: 20, base: "Dyad Crossbow" }
+      - { nivel: 26, base: "Alloy Crossbow" }
+      - { nivel: 33, base: "Bombard Crossbow", clave: true, nota: "arma del Acto 3: mismo proceso, con esencias normales (no Lesser)" }
+      - { nivel: 38, base: "Construct Crossbow" }
+      - { nivel: 45, base: "Blackfire Crossbow" }
+      - { nivel: 50, base: "Piercing Crossbow" }
+      - { nivel: 52, base: "Cumbrous Crossbow" }
+      - { nivel: 56, base: "Dedalian Crossbow" }
+      - { nivel: 59, base: "Cannonade Crossbow", clave: true, nota: "repite el proceso de la Bombard" }
+      - { nivel: 65, base: "Esoteric Crossbow" }
+
+  quarterstaff:
+    nombre: "bastón"
+    bases:
+      - { nivel: 4, base: "Long Quarterstaff", nota: "sale de los Refined Arms de The Red Vale; si no, vendor tras The Rust King" }
+      - { nivel: 11, base: "Gothic Quarterstaff", nota: "mira el vendor ya a nivel 10" }
+      - { nivel: 16, base: "Crackling Quarterstaff", clave: true, nota: "arma del Acto 2: craftéala a tope, te lleva hasta nivel 33" }
+      - { nivel: 20, base: "Crescent Quarterstaff" }
+      - { nivel: 28, base: "Steelpoint Quarterstaff" }
+      - { nivel: 33, base: "Slicing Quarterstaff", clave: true, nota: "arma del Acto 3: mismo proceso, con esencias normales (no Lesser)" }
+      - { nivel: 37, base: "Barrier Quarterstaff" }
+      - { nivel: 45, base: "Hefty Quarterstaff", clave: true, nota: "arma del Acto 4 en adelante" }
+      - { nivel: 49, base: "Smooth Quarterstaff" }
+      - { nivel: 52, base: "Anima Quarterstaff" }
+      - { nivel: 56, base: "Graceful Quarterstaff" }
+      - { nivel: 65, base: "Wyrm Quarterstaff" }
+
+  spear:
+    nombre: "lanza"
+    bases:
+      - { nivel: 5, base: "Ironhead Spear", nota: "sale de los Refined Arms de The Red Vale; si no, vendor tras The Rust King" }
+      - { nivel: 10, base: "Hunting Spear" }
+      - { nivel: 16, base: "Winged Spear" }
+      # La guía hace el arma del Acto 2 a nivel 21 en lanzas (no a 16).
+      - { nivel: 21, base: "War Spear", clave: true, nota: "arma del Acto 2: craftéala a tope, te lleva hasta nivel 33" }
+      - { nivel: 26, base: "Forked Spear" }
+      - { nivel: 33, base: "Barbed Spear", clave: true, nota: "arma del Acto 3: mismo proceso, con esencias normales (no Lesser)" }
+      - { nivel: 40, base: "Broad Spear" }
+      - { nivel: 45, base: "Crossblade Spear", clave: true, nota: "arma del Acto 4 en adelante" }
+      - { nivel: 51, base: "Seaglass Spear" }
+      - { nivel: 52, base: "Sword Spear" }
+      - { nivel: 55, base: "Striking Spear" }
+      - { nivel: 65, base: "Helix Spear" }
+
+  dagger:
+    nombre: "daga"
+    bases:
+      # La guía avisa de que las webs traen mal los niveles de las dagas:
+      # Crone Knife es 5 (no 6), Simple Dagger 10 (no 12) y la del Acto 4 es 46.
+      - { nivel: 5, base: "Crone Knife", nota: "sale de los Refined Arms de The Red Vale; si no, vendor tras The Rust King" }
+      - { nivel: 10, base: "Simple Dagger" }
+      - { nivel: 16, base: "Skinning Knife", clave: true, nota: "arma del Acto 2: craftéala a tope, te lleva hasta nivel 33" }
+      - { nivel: 20, base: "Moon Dagger" }
+      - { nivel: 27, base: "Engraved Knife" }
+      - { nivel: 33, base: "Obsidian Dagger", clave: true, nota: "arma del Acto 3: mismo proceso, con esencias normales (no Lesser)" }
+      - { nivel: 39, base: "Bloodletting Dagger" }
+      - { nivel: 46, base: "Mail Breaker", clave: true, nota: "arma del Acto 4: hasta aquí aguantas con la Obsidian Dagger" }
+      - { nivel: 49, base: "Kris Knife" }
+      - { nivel: 52, base: "Parrying Dagger" }
+      - { nivel: 56, base: "Arcane Dirk" }
+      - { nivel: 65, base: "Cinquedea" }
+
+  talisman:
+    nombre: "talismán"
+    bases:
+      - { nivel: 5, base: "Nettle Talisman" }
+      - { nivel: 10, base: "Cinderbark Talisman" }
+      - { nivel: 16, base: "Familial Talisman" }
+      # La guía hace el arma del Acto 2 a nivel 22 en talismanes (no a 16).
+      - { nivel: 22, base: "Frenzied Talisman", clave: true, nota: "arma del Acto 2: craftéala a tope" }
+      - { nivel: 28, base: "Primal Talisman" }
+      - { nivel: 34, base: "Rabid Talisman", clave: true, nota: "arma del Acto 3: mismo proceso, con esencias normales (no Lesser)" }
+      - { nivel: 40, base: "Vicious Talisman" }
+      - { nivel: 46, base: "Voltfang Talisman", clave: true, nota: "arma del Acto 4 en adelante" }
+      - { nivel: 52, base: "Lumbering Talisman" }
+      - { nivel: 58, base: "Roaring Talisman" }
+      - { nivel: 65, base: "Wingbeat Talisman" }
+
+  one_hand_mace:
+    nombre: "maza de una mano"
+    bases:
+      - { nivel: 4, base: "Smithing Hammer", nota: "sale de los Refined Arms de The Red Vale; si no, vendor tras The Rust King" }
+      - { nivel: 10, base: "Slim Mace" }
+      - { nivel: 16, base: "Spiked Club", clave: true, nota: "arma del Acto 2: craftéala a tope, te lleva hasta nivel 33" }
+      - { nivel: 22, base: "Warpick" }
+      - { nivel: 26, base: "Plated Mace" }
+      - { nivel: 33, base: "Brigand Mace", clave: true, nota: "arma del Acto 3: mismo proceso, con esencias normales (no Lesser)" }
+      - { nivel: 36, base: "Construct Hammer" }
+      - { nivel: 45, base: "Morning Star", clave: true, nota: "arma del Acto 4 en adelante" }
+      - { nivel: 49, base: "Jade Club" }
+      - { nivel: 52, base: "Lumen Mace" }
+      - { nivel: 55, base: "Execratus Hammer" }
+      - { nivel: 65, base: "Torment Club" }
+
+  two_hand_mace:
+    nombre: "maza de dos manos"
+    bases:
+      - { nivel: 4, base: "Oak Greathammer", nota: "sale de los Refined Arms de The Red Vale; si no, vendor tras The Rust King" }
+      - { nivel: 11, base: "Forge Maul", nota: "mira el vendor ya a nivel 10" }
+      - { nivel: 16, base: "Studded Greatclub", clave: true, nota: "arma del Acto 2: craftéala a tope, te lleva hasta nivel 33" }
+      - { nivel: 22, base: "Cultist Greathammer" }
+      - { nivel: 28, base: "Temple Maul" }
+      - { nivel: 33, base: "Leaden Greathammer", clave: true, nota: "arma del Acto 3: mismo proceso, con esencias normales (no Lesser)" }
+      - { nivel: 38, base: "Crumbling Maul" }
+      - { nivel: 45, base: "Pointed Maul", clave: true, nota: "arma del Acto 4 en adelante" }
+      - { nivel: 50, base: "Totemic Greatclub" }
+      - { nivel: 52, base: "Greatmace" }
+      - { nivel: 54, base: "Precise Greathammer" }
+      - { nivel: 65, base: "Giant Maul" }
+
+  one_hand_sword:
+    nombre: "espada de una mano"
+    bases:
+      - { nivel: 6, base: "Broadsword" }
+      - { nivel: 11, base: "Vampiric Blade", nota: "mira el vendor ya a nivel 10" }
+      - { nivel: 16, base: "Scimitar", clave: true, nota: "arma del Acto 2: craftéala a tope, te lleva hasta nivel 33" }
+      - { nivel: 21, base: "Charred Shortsword" }
+      - { nivel: 28, base: "Sickle Sword" }
+      - { nivel: 33, base: "Falchion", clave: true, nota: "arma del Acto 3: mismo proceso, con esencias normales (no Lesser)" }
+      - { nivel: 40, base: "Treasured Blade" }
+      - { nivel: 45, base: "Cutlass", clave: true, nota: "arma del Acto 4 en adelante" }
+      - { nivel: 50, base: "Runic Shortsword" }
+      - { nivel: 52, base: "Messer" }
+      - { nivel: 54, base: "Commander Sword" }
+      - { nivel: 65, base: "Dark Blade" }
+
+  two_hand_sword:
+    nombre: "espada de dos manos"
+    bases:
+      - { nivel: 6, base: "Iron Greatsword" }
+      - { nivel: 11, base: "Blessed Claymore", nota: "mira el vendor ya a nivel 10" }
+      - { nivel: 16, base: "Broad Greatsword", clave: true, nota: "arma del Acto 2: craftéala a tope, te lleva hasta nivel 33" }
+      - { nivel: 22, base: "Rippled Greatsword" }
+      - { nivel: 28, base: "Arced Longsword" }
+      - { nivel: 33, base: "Stone Greatsword", clave: true, nota: "arma del Acto 3: mismo proceso, con esencias normales (no Lesser)" }
+      - { nivel: 36, base: "Obsidian Greatsword" }
+      - { nivel: 45, base: "Keen Greatsword", clave: true, nota: "arma del Acto 4 en adelante" }
+      - { nivel: 49, base: "Ancient Greatblade" }
+      - { nivel: 52, base: "Flanged Greatblade" }
+      - { nivel: 54, base: "Regalia Longsword" }
+      - { nivel: 65, base: "Ultra Greatsword" }
+
+  one_hand_axe:
+    nombre: "hacha de una mano"
+    bases:
+      - { nivel: 4, base: "Hook Axe" }
+      - { nivel: 10, base: "Bearded Axe" }
+      - { nivel: 16, base: "Extended Cleaver", clave: true, nota: "arma del Acto 2: craftéala a tope, te lleva hasta nivel 33" }
+      - { nivel: 20, base: "Bandit Hatchet" }
+      - { nivel: 26, base: "Crescent Axe" }
+      - { nivel: 33, base: "Carving Hatchet", clave: true, nota: "arma del Acto 3: mismo proceso, con esencias normales (no Lesser)" }
+      - { nivel: 37, base: "Sacrificial Axe" }
+      - { nivel: 45, base: "Boarding Hatchet", clave: true, nota: "arma del Acto 4 en adelante" }
+      - { nivel: 48, base: "Fury Cleaver" }
+      - { nivel: 52, base: "Battle Axe" }
+      - { nivel: 54, base: "Profane Cleaver" }
+      - { nivel: 65, base: "Dread Hatchet" }
+
+  two_hand_axe:
+    nombre: "hacha de dos manos"
+    bases:
+      - { nivel: 4, base: "Light Halberd" }
+      - { nivel: 10, base: "Executioner Greataxe" }
+      - { nivel: 16, base: "Arched Greataxe", clave: true, nota: "arma del Acto 2: craftéala a tope, te lleva hasta nivel 33" }
+      - { nivel: 20, base: "Elegant Glaive" }
+      - { nivel: 27, base: "Savage Greataxe" }
+      - { nivel: 33, base: "Rending Halberd", clave: true, nota: "arma del Acto 3: mismo proceso, con esencias normales (no Lesser)" }
+      - { nivel: 40, base: "Jagged Greataxe" }
+      - { nivel: 45, base: "Reaver Glaive", clave: true, nota: "arma del Acto 4 en adelante" }
+      - { nivel: 50, base: "Ember Greataxe" }
+      - { nivel: 52, base: "Ceremonial Halberd" }
+      - { nivel: 57, base: "Monument Greataxe" }
+      - { nivel: 65, base: "Vile Greataxe" }
+
+  flail:
+    nombre: "mangual"
+    bases:
+      - { nivel: 6, base: "Chain Flail" }
+      - { nivel: 11, base: "Holy Flail", nota: "mira el vendor ya a nivel 10" }
+      - { nivel: 16, base: "Iron Flail", clave: true, nota: "arma del Acto 2: craftéala a tope, te lleva hasta nivel 33" }
+      - { nivel: 20, base: "Twin Flail" }
+      - { nivel: 26, base: "Slender Flail" }
+      - { nivel: 33, base: "Stone Flail", clave: true, nota: "arma del Acto 3: mismo proceso, con esencias normales (no Lesser)" }
+      - { nivel: 38, base: "Ring Flail" }
+      - { nivel: 45, base: "Guarded Flail", clave: true, nota: "arma del Acto 4 en adelante" }
+      - { nivel: 47, base: "Icicle Flail" }
+      - { nivel: 52, base: "Tearing Flail" }
+      - { nivel: 58, base: "Great Flail" }
+      - { nivel: 65, base: "Abyssal Flail" }
+
+  claw:
+    nombre: "garra"
+    bases:
+      - { nivel: 6, base: "Pict Claw" }
+      - { nivel: 12, base: "Wolfbone Claw" }
+      - { nivel: 16, base: "Forked Claw", clave: true, nota: "arma del Acto 2: craftéala a tope, te lleva hasta nivel 33" }
+      - { nivel: 22, base: "Plated Claw" }
+      - { nivel: 28, base: "Edged Claw" }
+      - { nivel: 33, base: "Arced Claw", clave: true, nota: "arma del Acto 3: mismo proceso, con esencias normales (no Lesser)" }
+      - { nivel: 36, base: "Hooked Claw" }
+      - { nivel: 45, base: "Razorglass Claw", clave: true, nota: "arma del Acto 4 en adelante" }
+      - { nivel: 49, base: "Sharktooth Claw" }
+      - { nivel: 52, base: "Armoured Claw" }
+      - { nivel: 55, base: "Piercing Claw" }
+      - { nivel: 65, base: "Talon Claw" }
+
+# ----------------------------------------------------------------------------
+#  CLASES
+#
+#  Con «nivel.arma: auto» en config.yaml, el tipo de arma se deduce de la
+#  clase que aparece en el log al subir de nivel («Nombre (Monk) is now level
+#  16»). Tras ascender, el log dice la ascendencia en lugar de la clase, y el
+#  nombre sale en el idioma del juego: por eso están todas, en inglés y español.
+#  «ninguna» = clase que no usa armas marciales (no se avisa de armas).
+#  Si juegas una clase con otra arma, cámbiala aquí o fija nivel.arma.
+# ----------------------------------------------------------------------------
+clases:
+  # Ranger
+  ranger: bow
+  deadeye: bow
+  pathfinder: bow
+  exploradora: bow
+  tiradora: bow
+  rastreadora: bow
+  # Huntress
+  huntress: spear
+  amazon: spear
+  spirit walker: spear
+  ritualist: spear
+  cazadora: spear
+  amazona: spear
+  caminante espiritual: spear
+  ritualista: spear
+  # Shadow
+  shadow: dagger
+  infiltrator: dagger
+  sombra: dagger
+  # Monk
+  monk: quarterstaff
+  martial artist: quarterstaff
+  invoker: quarterstaff
+  acolyte of chayula: quarterstaff
+  monje: quarterstaff
+  artista marcial: quarterstaff
+  invocador: quarterstaff
+  acólito de chayula: quarterstaff
+  # Mercenary
+  mercenary: crossbow
+  tactician: crossbow
+  witchhunter: crossbow
+  gemling legionnaire: crossbow
+  mercenario: crossbow
+  estratega: crossbow
+  cazador de brujas: crossbow
+  legionario gemita: crossbow
+  # Warrior
+  warrior: two_hand_mace
+  titan: two_hand_mace
+  warbringer: two_hand_mace
+  smith of kitava: two_hand_mace
+  guerrero: two_hand_mace
+  titán: two_hand_mace
+  adalid de guerra: two_hand_mace
+  herrero de kitava: two_hand_mace
+  # Marauder
+  marauder: two_hand_axe
+  merodeador: two_hand_axe
+  # Duelist
+  duelist: one_hand_sword
+  knight: one_hand_sword
+  duelista: one_hand_sword
+  # Templar
+  templar: flail
+  templario: flail
+  # Druid
+  druid: talisman
+  oracle: talisman
+  shaman: talisman
+  druida: talisman
+  oráculo: talisman
+  chamán: talisman
+  # Witch y Sorceress: casters, sin avisos de armas marciales
+  witch: ninguna
+  infernalist: ninguna
+  blood mage: ninguna
+  lich: ninguna
+  abyssal lich: ninguna
+  bruja: ninguna
+  infernalista: ninguna
+  maga de sangre: ninguna
+  liche: ninguna
+  liche abisal: ninguna
+  sorceress: ninguna
+  stormweaver: ninguna
+  chronomancer: ninguna
+  disciple of varashta: ninguna
+  hechicera: ninguna
+  tejetormentas: ninguna
+  cronomante: ninguna
+  discípula de varashta: ninguna

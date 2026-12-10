@@ -4,7 +4,7 @@ toca el Client.txt real."""
 import pytest
 
 import simulador
-from poe_overlay.log_parser import ZoneParser
+from poe_overlay.log_parser import ZoneParser, parse_level_up
 from poe_overlay.log_tailer import LogTailer
 
 
@@ -69,3 +69,22 @@ def test_se_niega_a_escribir_en_el_log_real(path):
 
 def test_la_demo_solo_usa_zonas_conocidas():
     assert set(simulador.DEMO) <= set(simulador.BY_ID)
+
+
+def test_subidas_de_nivel_y_personaje_nuevo(tmp_path):
+    log = tmp_path / "Client.txt"
+    writer = simulador.LogWriter(log)
+    tailer, parser = LogTailer(log), ZoneParser()
+    tailer.poll()
+    writer.new_character("Ranger")
+    assert writer.level_up() == 2
+    assert writer.level_up(16) == 16
+    writer.chat(": Falso (Monk) is now level 99")
+    writer.new_character()
+    lines = tailer.poll()
+    events = [e for line in lines for e in parser.feed(line)]
+    assert [(e.area_id, e.level) for e in events] == [("G1_1", 1), ("G1_1", 1)]
+    assert events[0].seed != events[1].seed                    # cada personaje, su instancia
+    ups = [u for u in map(parse_level_up, lines) if u]
+    assert [(u.name, u.character_class, u.level) for u in ups] == [("Simulado1", "Ranger", 2), ("Simulado1", "Ranger", 16)]
+    assert writer.character == ["Simulado2", "Monk", 1]

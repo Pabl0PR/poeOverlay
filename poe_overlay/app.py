@@ -17,7 +17,12 @@ from PySide6.QtWidgets import QApplication, QMenu, QMessageBox, QSystemTrayIcon
 from . import winutil
 from .config import Config, base_dir, load_config, save_window_position
 from .hotkeys import WM_HOTKEY, HotkeyManager
-from .log_parser import ZoneEvent, ZoneParser, parse_lines
+from .level_window import LevelWindow
+from .leveling import (
+    START_AREA, CharacterTracker, LevelGuide, build_level_view, catch_up,
+    find_last_character_event, load_level_guide,
+)
+from .log_parser import LevelEvent, ZoneEvent, ZoneParser, parse_level_up, parse_lines
 from .log_tailer import LogTailer, read_tail_lines
 from .overlay import OverlayWindow, render_html
 from .route import load_route
@@ -36,6 +41,9 @@ ACTION_LABELS = {
     "paso_anterior": "Paso anterior",
     "paso_siguiente": "Paso siguiente",
     "reiniciar_ruta": "Reiniciar ruta",
+    "mostrar_ocultar_nivel": "Ventana de nivel: mostrar / ocultar",
+    "nivel_mas": "Nivel del personaje +1",
+    "nivel_menos": "Nivel del personaje −1",
 }
 
 
@@ -99,6 +107,10 @@ class Controller(QObject):
         self.log_titles = log_titles
         self._last_title: str | None = None
         self.user_visible = True
+        self.level_visible = True
+        self.level_guide: LevelGuide | None = None
+        self.level_error: str | None = None
+        self._guide_stamp = None
         self.route_error: str | None = None
         self.hotkey_notice: str | None = None
         self.position_notice: str | None = None
@@ -116,14 +128,21 @@ class Controller(QObject):
             None, config.neutral_zones, zone=state.zone, known_names=state.known_names
         )
         self.load_route()
+        self.characters = CharacterTracker(state.character)
+        self.load_level_guide()
 
         self.parser = ZoneParser()
         self._show_last_zone_from_log()
         self.tailer = LogTailer(config.client_txt)
         self.tailer.poll()  # fija el punto de partida: el final del archivo
+        # Lo que el log diga del personaje desde la última vez que se guardó el progreso.
+        if config.level.enabled and catch_up(self.characters, find_last_character_event(config.client_txt)):
+            self._log_character("Personaje según el log")
 
         self.overlay = OverlayWindow(config)
         self.overlay.moved.connect(self._on_moved)
+        self.level_window = LevelWindow(config)
+        self.overlay.geometry_changed.connect(self._dock_level_window)
 
         self.hotkeys = HotkeyManager(config.hotkey_combos)
         self._filter = _HotkeyFilter(self._on_hotkey)
@@ -154,6 +173,7 @@ class Controller(QObject):
         self.timer.stop()
         self.hotkeys.unregister_all()
         self._save_state()
+        self.level_window.hide_overlay()
         if self.tray is not None:
             self.tray.hide()
 
@@ -186,6 +206,29 @@ class Controller(QObject):
             _log("Aviso: " + warning)
         return True
 
+    def load_level_guide(self) -> bool:
+        """Carga la guía de nivel. Si tiene un error se sigue con la última
+        válida (o sin guía: la ventana de nivel se apaña con el margen de exp)."""
+        path = self.config.level.guide_path
+        self._guide_stamp = _stamp(path)
+        self._dirty = True
+        if not self.config.level.enabled:
+            return False
+        try:
+            guide = load_level_guide(path)
+        except YamlFileError as exc:
+            self.level_error = exc.short()
+            if self.level_guide is not None:
+                self.level_error += " · sigo con la última guía válida"
+            _log("ERROR en la guía de nivel:\n" + exc.describe())
+            return False
+        self.level_error = None
+        self.level_guide = guide
+        zones = sum(len(act.zones) for act in guide.acts)
+        _log(f"Guía de nivel cargada: {zones} zonas, {len(guide.weapons)} tipos de arma"
+             + (f" («{guide.name}»)" if guide.name else ""))
+        return True
+
     # ------------------------------------------------------------------- log
 
     def tick(self) -> None:
@@ -194,6 +237,9 @@ class Controller(QObject):
         for line in self.tailer.poll():
             for event in self.parser.feed(line):
                 self._on_zone(event)
+            level_up = parse_level_up(line)
+            if level_up is not None:
+                self._on_level_up(level_up)
         if self.tailer.missing != was_missing:
             self._dirty = True
 
@@ -213,6 +259,8 @@ class Controller(QObject):
         if _stamp(self.config.route_path) != self._route_stamp:
             self.load_route()
             self._save_state()
+        if _stamp(self.config.level.guide_path) != self._guide_stamp:
+            self.load_level_guide()
 
         self._update_presence()
         if self._dirty:
@@ -223,8 +271,23 @@ class Controller(QObject):
         zone = self.tracker.zone
         step = f"paso {self.tracker.index + 1}/{len(self.tracker.steps)}" if self.tracker.steps else "sin ruta"
         _log(f"Zona: {zone.name or '?'} (id {zone.area_id}, nv {zone.level}) -> {outcome}, {step}")
+        before = self.characters.character
+        self.characters.on_zone(event)
+        if self.characters.character is not before and event.area_id == START_AREA:
+            self._log_character("Personaje nuevo")
         self._dirty = True
         self._save_state()
+
+    def _on_level_up(self, event: LevelEvent) -> None:
+        if self.characters.on_level_up(event):
+            self._log_character("Sube de nivel")
+            self._dirty = True
+            self._save_state()
+
+    def _log_character(self, what: str) -> None:
+        c = self.characters.character
+        who = f"{c.name} ({c.character_class})" if c.name else "sin nombre todavía"
+        _log(f"{what}: {who}, nivel {c.level if c.level is not None else '?'}")
 
     # ------------------------------------------------- visibilidad y hotkeys
 
@@ -262,6 +325,16 @@ class Controller(QObject):
         elif not show and self.overlay.isVisible():
             self.overlay.hide_overlay()
 
+        show_level = show and self.config.level.enabled and self.level_visible
+        if show_level and not self.level_window.isVisible():
+            self._refresh()
+            self.level_window.show_overlay()
+        elif not show_level and self.level_window.isVisible():
+            self.level_window.hide_overlay()
+
+    def _dock_level_window(self) -> None:
+        self.level_window.dock_below(self.overlay)
+
     def _on_hotkey(self, hotkey_id: int) -> None:
         action = self.hotkeys.action_for(hotkey_id)
         if action:
@@ -280,6 +353,12 @@ class Controller(QObject):
             self.user_visible = not self.user_visible
         elif action == "modo_edicion":
             self.overlay.set_edit_mode(not self.overlay.edit_mode)
+            self.level_window.set_edit_mode(self.overlay.edit_mode)
+        elif action == "mostrar_ocultar_nivel":
+            self.level_visible = not self.level_visible
+        elif action in ("nivel_mas", "nivel_menos"):
+            self.characters.adjust(1 if action == "nivel_mas" else -1)
+            self._log_character("Nivel ajustado a mano")
         else:
             return
         _log(f"Acción: {action} -> paso {self.tracker.index + 1}/{len(self.tracker.steps)}")
@@ -322,6 +401,17 @@ class Controller(QObject):
             edit_mode=self.overlay.edit_mode,
         )
         self.overlay.set_html(content)
+        if self.config.level.enabled:
+            zone = self.tracker.zone
+            level_view = build_level_view(
+                self.characters.character,
+                zone,
+                self.level_guide,
+                weapon=self.config.level.weapon,
+                neutral=bool(zone and self.tracker.is_neutral(zone.area_id)),
+            )
+            self.level_window.set_view(level_view, error=self.level_error)
+            self._dock_level_window()
         self._dirty = False
 
     def _save_state(self) -> None:
@@ -334,6 +424,7 @@ class Controller(QObject):
             step_index=index,
             zone=self.tracker.zone,
             known_names=self.tracker.known_names,
+            character=self.characters.character,
         )
         try:
             save_state(self.config.state_path, state)

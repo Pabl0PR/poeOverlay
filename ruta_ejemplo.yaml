@@ -17,23 +17,23 @@ nombre: "EJEMPLO de formato"
 # orden: la misma zona puede aparecer en varios pasos (revisitas).
 # El overlay avanza al paso siguiente solo cuando entras en la zona de ese paso.
 pasos:
-
   # ----- EJEMPLO 1: zona indicada por su nombre visible ---------------------
-  - zona: "The Riverbank"       # nombre de la zona tal como sale en tu juego
-                                # (da igual mayúsculas/minúsculas)
-    objetivo: "Matar al boss"   # obligatorio: lo que muestra el overlay
+  - zona:
+      "The Riverbank" # nombre de la zona tal como sale en tu juego
+      # (da igual mayúsculas/minúsculas)
+    objetivo: "Matar al boss" # obligatorio: lo que muestra el overlay
 
   # ----- EJEMPLO 2: zona indicada por su id interno -------------------------
-  - zona: "Clearfell Encampment"       # id interno (lo ves en la consola del overlay, o con
+  - zona: "Clearfell Encampment" # id interno (lo ves en la consola del overlay, o con
     objetivo: "Hablar con Renly"
     notas: "Buscar por Talisman/Daga"
-      
+
     # sin «notas»: son opcionales
 
   # ----- EJEMPLO 3: nombre e id a la vez ------------------------------------
-  - zona: "Clearfell"           # con los dos, «zona» es solo el nombre que se muestra...
+  - zona: "Clearfell" # con los dos, «zona» es solo el nombre que se muestra...
     objetivo: "Encontrar Mud Borrow"
-    notas: 
+    notas:
       - boss: "+10% cold res"
       - gema: "En un bahul"
 
@@ -41,14 +41,12 @@ pasos:
       #  texto: "(EJEMPLO) Recompensa de relleno"
       #- gema: "(EJEMPLO) Gema de relleno"
 
-  - zona: "Mud Burrow"           # con los dos, «zona» es solo el nombre que se muestra...
+  - zona: "Mud Burrow" # con los dos, «zona» es solo el nombre que se muestra...
     objetivo: "Matar al boss y volver al campamento"
 
-  
-  - zona: "Clearfell Encampment"   # nombre que se muestra
-    id: G1_town                    # la zona se reconoce por el id
+  - zona: "Clearfell Encampment" # nombre que se muestra
+    id: G1_town # la zona se reconoce por el id
     objetivo: "Hablar con Renly para gema. Ir a The Grelwood"
-
 
   # ----- EJEMPLO 4 -----------------------------------------------------------
   - zona: "The Grelwood"
@@ -63,30 +61,321 @@ pasos:
       - aviso: "nivel ++"
       - aviso: revisar los caches para upgradear arma si es mala
 
-  - zona: "Clearfell Encampment"   # nombre que se muestra
-    id: G1_town                    # la zona se reconoce por el id
+  - zona: "Clearfell Encampment" # nombre que se muestra
+    id: G1_town # la zona se reconoce por el id
     objetivo: "Hablar con Renly(objeto de misión) y volver al arbol en The Grelwood"
-    notas: 
+    notas:
       - aviso: "Aprovechar para vender/comprar"
 
   - zona: "The Grelwood"
     objetivo: "Pinchar el arbol y TP al campamento"
 
-  - zona: "Clearfell Encampment"   # nombre que se muestra
-    id: G1_town                    # la zona se reconoce por el id
+  - zona: "Clearfell Encampment" # nombre que se muestra
+    id: G1_town # la zona se reconoce por el id
     objetivo: "Hablar con Una e ir a The Grim Tangle"
 
-  - zona: "The Grim Tangle"   # nombre que se muestra
+  - zona: "The Grim Tangle" # nombre que se muestra
     objetivo: "Encontrar la salida"
 
-  - zona: "Cemetery of the Eternals"   # nombre que se muestra
-    objetivo: "Encontrar las 2 tumbas. Entrar primero en Tomb Of The Consort"
-    notas: 
-      - aviso: "Coger anillo en la tumba"
+  - zona: "Cemetery of the Eternals" # nombre que se muestra
+    objetivo: "Encontrar las 2 tumbas + Entrar primero en Tomb Of The Consort"
+    notas:
+      - aviso: "Coger anillo del ataud"
       - aviso: "nivel ++"
 
-  
-  
+  - zona: "Tomb of the Consort" # nombre que se muestra
+    objetivo: "Matar a Asinia"
+    notas:
+      - boss: "Al abrir cofre Amarillo. Da una support al matarlo"
+
+  - zona: "Mausoleum of the Praetor" # nombre que se muestra
+    objetivo: "Matar a Draven"
+    notas:
+      - gema: support en trampilla oculta. Ignorar si no se ve de camino
+
+  - zona: "Cemetery of the Eternals" # nombre que se muestra
+    objetivo: "Ir a la puerta y matar a Lachlann + TP a campamento"
+
+  - zona: "Clearfell Encampment" # nombre que se muestra
+    id: G1_town # la zona se reconoce por el id
+    objetivo: "Hablar con Una para desbloquear a The Hooded One"
+    notas:
+      - aviso: "Revisar tienda mientrar revive THe Hooded One"
+
+  - zona: "The Hunting Grounds" # nombre que se muestra
+    objetivo: "desbloquear TP a Freythorn y Ogham Farmlands"
+    notas:
+      - boss: "The Crowbell: 2 kill points. OBLIGATORIO"
+      - boss: "The Dryadic Ritual: suppport gem. OPCIONAL"
+
+  - zona: "Freythorn" # nombre que se muestra
+    objetivo: "Matar a King in the Mist + TP a campamento"
+    notas:
+      - aviso: "En el ritual del boss hacer RESPAWN A CHECKPOIN para que haya menos enemigos"
+
+  - zona: "Clearfell Encampment" # nombre que se muestra
+    id: G1_town # la zona se reconoce por el id
+    objetivo: "Hablar con Finn y coger Saphire Charm de recompensa"
+
+  - zona: "Ogham Farmlands" # nombre que se muestra
+    objetivo: "Llegar a Ogham Village: seguir camino de piedra."
+    notas:
+      - aviso: "Recoger Unas Lute. 2 skill points. OBLIGATORIO"
+      - boss: "En un circulo en los cultivos. Lvl 4 skill gem"
+
+  - zona: "Ogham Village" # nombre que se muestra
+    objetivo: "Seguir el camino de barro para coger Renlys Tools + TP campamento"
+
+  - zona: "Clearfell Encampment" # nombre que se muestra
+    id: G1_town # la zona se reconoce por el id
+    objetivo: "Recoger recompensas + TP de vuelta a Ogham Village"
+    notas:
+      - aviso: "Revisar armas"
+      - aviso: "Revisar frascos de pociones para boss"
+
+  - zona: "Ogham Village"
+    objetivo: "Matar a The Executioner -> Hablar con Leitis -> Manor Ramparts"
+
+  - zona: "The Manor Ramparts"
+    objetivo: "Encontrar entrada al castillo Ogham Manor"
+    notas:
+      - gema: "Support colgando del muerto ahorcado"
+
+  - zona: "Ogham Manor"
+    objetivo: "BOSS FINAL + TP Campamento"
+    notas:
+      - boss: "En la primera planta. +20 vida"
+      - aviso: "Al matar al boss TP instantaneo al campamento para no comerse 1:30 de charla. El loot no es tan bueno"
+
+  - zona: "Clearfell Encampment"
+    id: G1_town # la zona se reconoce por el id
+    objetivo: "Recoger recompensas + Hablar con Hooded para ir al acto 2"
+
+  # Comienza acto 2
+
+  - zona: "Vastiri Outskirts"
+    objetivo: "Matar Boss + Hablar con Zarka"
+    notas:
+      - gema: "Support lvl 2 en un campamento. OPCIONAL"
+      - aviso: "En el medio del mapa hay una lanzas clavadas en el suelo que apunta a donde esta el boss"
+
+  - zona: "The ardura caravan"
+    id: G2_town # la zona se reconoce por el id
+    objetivo: "Mover la caravana a QUARRY. Revisar vendor mientras se mueve"
+
+  - zona: "Mawdun Quarry"
+    objetivo: "Encontrar la entrada a MAWDUN MINE"
+
+  - zona: "Mawdun Mine"
+    objetivo: "Matar boss + hablar con Risu + TP caravana"
+    notas:
+      - aviso: "Respawn at checkpoint nada mas entrar en el mapa. Gana segundos"
+      - aviso: "Layout: Boss en el norte normalmente"
+
+  - zona: "The ardura caravan"
+    id: G2_town # la zona se reconoce por el id
+    objetivo: "Mover la caravana a TRAITOR'S PASSAGE. Revisar vendor mientras se mueve"
+
+  - zona: "Traitor's Passage"
+    objetivo: "Buscar entrada a THE HALANI GATES"
+    notas:
+      - boss: "Encontrar al boss DJIN para ascendencia. Normalmente en la segunda planta. OBLIGATORIO"
+      - gema: "Skill gem lvl 6 en cofre amarillo. OPCIONAL"
+
+  - zona: "The Halani Gates"
+    objetivo: "Matar boss + TP Caravana"
+    notas:
+      - aviso: "Si nuestra compañera no nos sigue(bug) hacer RESPAWN AT CHECKPOINT"
+
+  - zona: "The ardura caravan"
+    id: G2_town # la zona se reconoce por el id
+    objetivo: "Mover la caravana a MASTODON BADLANDS. Revisar vendor mientras se mueve"
+
+  - zona: "Mastodon Badlands"
+    objetivo: "Buscar LIGHTLESS PASSAGE y desbloquear su TP + voler y buscar THE BONE PITS y entrar"
+    notas:
+      - aviso: "Layout: hug the wall"
+      - aviso: "Hacer abyss para conseguir el jaw. OPCIONAL"
+      - gema: "lvl 2 support en un cofre amarillo"
+
+  - zona: "The bone pits"
+    objetivo: "Matar a los 2 bosses + TP Caravana"
+    notas:
+      - aviso: "Matar todas las hienas del camino. Suelta reliquia"
+
+  - zona: "The ardura caravan"
+    id: G2_town # la zona se reconoce por el id
+    objetivo: "Mover la caravana a KETH. Recoger recompensa de Zarka"
+
+  - zona: "Keth"
+    objetivo: "Buscar THE LOST CITY"
+    notas:
+      - boss: "Matar a la serpiente. +2 skill points. OBLIGATORIO"
+      - aviso: "Matar todas las serpientes del camino. Suelta reliquia"
+      - aviso: "Si de camino te encuentras puertas a casas entrar. OPCIONAL"
+
+  - zona: "The lost city"
+    objetivo: "Buscar BURIED SHRINES"
+    notas:
+      - aviso: "Layout: Al entrar caminar recto hasta encontrar pared. Luego elegir izquierda o derecha. Si pronto se encuentra un punte seguir, sino volver al otro lado. Una vez pasado el puento hug wall"
+
+  - zona: "Buried Shrines"
+    objetivo: "Matar boss + quemar diosa de piedra + recoger item + TP caravana"
+    notas:
+      - aviso: "Layout: hug wall"
+
+  - zona: "The ardura caravan"
+    id: G2_town # la zona se reconoce por el id
+    objetivo: "Mover la caravana a VALLEY OF THE TITANS. Recoger recompensa de Zarka"
+
+  - zona: "Valley of the titans"
+    objetivo: "Activar los 3 portales(izquierda, centro, derecha) + altar de la reliquia + volver al inicio para entrar en THE TITAN GROTTO"
+
+  - zona: "The titan grotto"
+    objetivo: "Matar boss + TP Caravana"
+
+  - zona: "The ardura caravan"
+    id: G2_town # la zona se reconoce por el id
+    objetivo: "Mover la caravana a THE TRAIL OF CORRUPTION + SONAR CUERNO + Mover la caravana a Deshar. Recoger recompensa de Zarka"
+
+  - zona: "Deshar"
+    objetivo: "Encontrar cadaver(2 skill points) + buscar Path of Mourning"
+    notas:
+      - aviso: "Layout: sabras que estas al lado de Path of Mourning cuando veas una estructura recta con baldosas rotas. Un pasillo"
+
+  - zona: "Path of Mourning"
+    objetivo: "Buscar THE SPIRES OF DESHAR"
+    notas:
+      - aviso: "Layout: seguir lado del primer pasillo hasta que te obliguen a ir en otra dirección. Ej. Si el primer pasillo va a la derecha, seguir derecha hasta que solo puedas ir izquierda"
+
+  - zona: "The spires of deshar"
+    objetivo: "Matar boss + TP caravana"
+    notas:
+      - aviso: "Buscar fuente y activarla. Bonus de lightning resist. OBLIGATORIO"
+
+  - zona: "The ardura caravan"
+    id: G2_town # la zona se reconoce por el id
+    objetivo: "Mover la caravana a Dreadnought. Recoger recompensa de skill points"
+
+  - zona: "Dreadnought"
+    objetivo: "Rush boss final"
+    notas:
+      - aviso: "Revisar que las pociones estén actualizadas para tener buen sustain contra el boss"
+
+  - zona: "The ardura caravan"
+    id: G2_town # la zona se reconoce por el id
+    objetivo: "Salir fuera de la caravana y hablar con Hooded One. Luego hablarcon Asala para ir a acto 3"
+
+  # Comienza acto 3
+
+  - zona: "Sandswept marsh"
+    objetivo: "Encontrar entrada a Ziggurat Encampment"
+    notas:
+      - boss: "Support gem. OPCIONAL"
+      - boss: "En la zona de hierba en un cofre Amarillo. Jewelers Orb. OBLIGATORIO"
+
+  - zona: "Ziggurat Encampment"
+    id: G3_town # la zona se reconoce por el id
+    objetivo: "Hablar con Oswald y Alava + Revisar tienda armas + entrar en JUNGLE RUINS"
+
+  - zona: "Jungle Ruins"
+    objetivo: "Encontrar al boss mono(+2 skill points) + entrar a THE VENOM CRYPTS"
+    notas:
+      - aviso: "El mono suele estar por el centro del mapa"
+
+  - zona: "The Venom Crypts"
+    objetivo: "Encontrar el cadaver con el veneno"
+    notas:
+      - aviso: "la salidad que esta junto al cadaver que lleva a Jungle ruins queda cerca de la entrada a Infested Barrens"
+      - gema: "Support level 3. OPCIONAL"
+
+  - zona: "Jungle Ruins"
+    objetivo: "Encontrar entrada a INFESTED BARRENS"
+
+  - zona: "Infested Barrens"
+    objetivo: "Encontrar entrada a CHIMERAL WETLANDS"
+    notas:
+      - aviso: "Layout: hug wall hasta que encontremos al NPC que nos dira donde esta la salida"
+
+  - zona: "Chimeral Wetlands"
+    objetivo: "Encontrar TEMPLE OF CHAOS coger el TP y volver + encontrar entrada JIQUANI'S MACHINARIUM"
+    notas:
+      - aviso: "layout: abre el mapa con la U. La dirección en la que se encuentra JIQUANI'S MACHINARIUM es la dirección a la que hay que ir"
+      - gema: "Support level 3. OPCIONAL"
+
+  - zona: "Jiquani's Machinarium"
+    objetivo: "Encontrar BOSS y luego la entrada a Jiquani's Sanctum .Ambos estan cerca pero en sentidos opuestos del camino ppal"
+    notas:
+      - aviso: "layout: seguir el camino principal. Si hay obstaculo bordear. Atento al sonido de las soul core para cogerlos"
+
+  - zona: "Jiquani's Sanctum"
+    objetivo: "Activar los cores + Matar al boss + TP a campamento"
+    notas:
+      - aviso: "Al activar los cores, volver al checkpoint del inicio y RESPAWN AT CHECKPOINT"
+
+  - zona: "Ziggurat Encampment"
+    id: G3_town # la zona se reconoce por el id
+    objetivo: "Hablar con Servi(recompensa) + ir a Jungle Ruins"
+
+  - zona: "Jungle Ruins"
+    objetivo: "poner objeto de mision en el stone altar y entrar a The Matlan Waterways"
+
+  - zona: "The Matlan Waterways"
+    objetivo: "Encontrar entrada a The Azak Bog"
+
+  - zona: "The Azak Bog"
+    objetivo: "Matar al boss para ganar +30 de espiritu + volver a Matlan Waterways"
+    notas:
+      - aviso: "layout: el pasillo de la entrada apunta a donde esta el boss"
+
+  - zona: "The Matlan Waterways"
+    objetivo: "Encontrar la palanca + TP a campamento"
+
+  - zona: "Ziggurat Encampment"
+    id: G3_town # la zona se reconoce por el id
+    objetivo: "Ir a la base de la piramide + hablar con Alava + entrar en The Drowned City"
+
+  - zona: "The Drowned City"
+    objetivo: "Coger el TP de The Molten Vault(si se encuentra) + entrar en Apex of Filth"
+    notas:
+      - aviso: "layout: seguir el camino principal"
+
+  - zona: "Apex of Filth"
+    objetivo: "Encontrar y matar al boss + TP Campamento"
+
+  - zona: "Ziggurat Encampment"
+    id: G3_town # la zona se reconoce por el id
+    objetivo: "Ir a la base de la piramide + hablar con Alava + entrar en Temple of Kopec"
+
+  - zona: "Temple of Kopec"
+    objetivo: "Subir al ultimo piso y matar al boss"
+    notas:
+      - aviso: "layout: ir al centro y rodear el sol. Una vez ves una grieta que parece de un terremoto, entonces sabes que la puerta esta en esa direccion"
+      - aviso: "una vez mates al boss habla con Alava para que interactue. Cuando pronuncie la palabra OFFERING haz tp al campamento para ahorrar tiiempo"
+
+  - zona: "Ziggurat Encampment"
+    id: G3_town # la zona se reconoce por el id
+    objetivo: "Hablar con oswal + entrar por la puerta temporal + entrar en Utzaal"
+
+  - zona: "Utzaal"
+    objetivo: "Encontrar y matar al boss + entrar en Aggorat"
+    notas:
+      - aviso: "layout: ir hacia la derecha"
+      - aviso: "encontrar corazon de sacrificio"
+
+  - zona: "Aggorat"
+    objetivo: "Encontrar altar de sacrificio(2 skill points) + entrar a The Black Chambers"
+    notas:
+      - aviso: "layout: ir hacia el norte. Tanto el altar como la entrada estan cerca"
+
+  - zona: "The Black Chambers"
+    objetivo: "Matar al boss + TP campamento instantaneo sin esperar al loot"
+    notas:
+      - aviso: "layout: ir hacia izquierda y norte normalmente."
+
+  - zona: "Ziggurat Encampment"
+    id: G3_town # la zona se reconoce por el id
+    objetivo: "Hablar con las exclamaciones + hablar con Alva para ir a act 4"
 
 # Notas ligadas a una ZONA en lugar de a un paso (opcional): se muestran siempre
 # que estés en esa zona, vayas por el paso que vayas.

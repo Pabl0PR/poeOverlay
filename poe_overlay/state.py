@@ -7,6 +7,7 @@ import os
 from dataclasses import dataclass, field
 from pathlib import Path
 
+from .leveling import Character
 from .tracker import Zone
 
 
@@ -16,6 +17,29 @@ class State:
     step_index: int = 0
     zone: Zone | None = None
     known_names: dict[str, str] = field(default_factory=dict)
+    character: Character = field(default_factory=Character)
+
+
+def _int(value) -> int | None:
+    return value if isinstance(value, int) and not isinstance(value, bool) else None
+
+
+def _load_character(raw) -> Character:
+    character = Character()
+    if not isinstance(raw, dict):
+        return character
+    level = _int(raw.get("nivel"))
+    if level is not None and 1 <= level <= 100:
+        character.level = level
+    for key, attr in (("nombre", "name"), ("clase", "character_class"), ("actualizado", "updated")):
+        if isinstance(raw.get(key), str) and raw[key]:
+            setattr(character, attr, raw[key])
+    seen = _int(raw.get("armas_vistas_hasta"))
+    if seen is not None and seen >= 0:
+        character.weapons_seen = seen
+    character.town_visited = raw.get("en_ciudad") is True
+    character.start_seed = _int(raw.get("semilla_inicio"))
+    return character
 
 
 def load_state(path: str | os.PathLike) -> State:
@@ -47,6 +71,7 @@ def load_state(path: str | os.PathLike) -> State:
         state.known_names = {
             key: value for key, value in names.items() if isinstance(key, str) and isinstance(value, str)
         }
+    state.character = _load_character(raw.get("personaje"))
     return state
 
 
@@ -63,6 +88,15 @@ def save_state(path: str | os.PathLike, state: State) -> None:
             else None
         ),
         "zonas_conocidas": dict(sorted(state.known_names.items())),
+        "personaje": {
+            "nombre": state.character.name,
+            "clase": state.character.character_class,
+            "nivel": state.character.level,
+            "actualizado": state.character.updated,
+            "armas_vistas_hasta": state.character.weapons_seen,
+            "en_ciudad": state.character.town_visited,
+            "semilla_inicio": state.character.start_seed,
+        },
     }
     tmp = path.with_name(path.name + ".tmp")
     tmp.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")

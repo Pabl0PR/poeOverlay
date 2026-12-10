@@ -1,6 +1,6 @@
 """Tests del seguimiento del archivo de log."""
 
-from poe_overlay.log_tailer import LogTailer, read_tail_lines
+from poe_overlay.log_tailer import LogTailer, iter_chunks_backwards, read_tail_lines
 
 
 def append(path, data: bytes):
@@ -114,6 +114,7 @@ def test_no_modifica_el_archivo(tmp_path):
     tailer = LogTailer(log)
     tailer.poll()
     read_tail_lines(log)
+    list(iter_chunks_backwards(log))
     assert (log.read_bytes(), log.stat().st_mtime_ns) == before
 
 
@@ -123,3 +124,19 @@ def test_read_tail_lines_descarta_la_primera_linea_cortada(tmp_path):
     assert read_tail_lines(log, max_bytes=20) == ["segunda", "tercera"]
     assert read_tail_lines(log, max_bytes=10_000) == ["linea larga que se corta", "segunda", "tercera"]
     assert read_tail_lines(tmp_path / "no_existe.txt") == []
+
+
+def test_trozos_hacia_atras_no_parten_ninguna_linea(tmp_path):
+    log = tmp_path / "Client.txt"
+    lines = [f"linea {i} ".encode() + b"x" * (i % 37) for i in range(300)]
+    log.write_bytes(b"\r\n".join(lines) + b"\r\n")
+    for chunk_size in (16, 64, 1000, 1 << 20):
+        chunks = list(iter_chunks_backwards(log, chunk_size=chunk_size))
+        assert chunks[0].rstrip(b"\r\n").endswith(lines[-1])        # el primero es el final del archivo
+        rebuilt = b"\n".join(reversed([chunk.rstrip(b"\n") for chunk in chunks]))
+        assert [line.rstrip(b"\r") for line in rebuilt.split(b"\n")] == lines
+    log.write_bytes(b"una sola linea larga sin salto " * 20)
+    assert b"".join(iter_chunks_backwards(log, chunk_size=32)) == log.read_bytes()
+    log.write_bytes(b"")
+    assert list(iter_chunks_backwards(log)) == []
+    assert list(iter_chunks_backwards(tmp_path / "no_existe.txt")) == []
