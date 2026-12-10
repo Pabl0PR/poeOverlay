@@ -1,0 +1,90 @@
+2026/12/04 01:04:09 6767734 7fbd1225 [INFO Client 20792] [SCENE] Set Source [Cemetery of the Eternals]
+2026/12/04 01:04:42 6800781 2caa22f9 [DEBUG Client 20792] Generating level 7 area "G1_7" with seed 3768797528
+2026/12/04 01:04:42 6800843 7fbd1225 [INFO Client 20792] [SCENE] Set Source [(null)]
+2026/12/04 01:04:42 6800843 7fbd1225 [INFO Client 20792] [SCENE] Set Source [Cemetery of the Eternals]
+2026/12/04 01:05:10 6828000 7fbd1225 [INFO Client 20792] [SCENE] Set Source [(null)]
+2026/12/04 01:05:10 6828187 7fbd1225 [INFO Client 20792] [SCENE] Set Source [(unknown)]
+2026/12/04 01:06:00 6878812 7fbd1225 [INFO Client 20792] [SCENE] Set Source [(null)]
+2026/12/04 01:06:01 6878937 2caa22f9 [DEBUG Client 20792] Generating level 1 area "G1_1" with seed 1185814808
+2026/12/04 01:06:01 6879062 7fbd1225 [INFO Client 20792] [SCENE] Set Source [The Riverbank]
+2026/12/04 01:06:08 6886156 7fbd1225 [INFO Client 20792] [SCENE] Set Source [(null)]
+2026/12/04 01:06:08 6886312 7fbd1225 [INFO Client 20792] [SCENE] Set Source [(unknown)]
+2026/12/04 01:06:38 6916468 7fbd1225 [INFO Client 20792] [SCENE] Set Source [(null)]
+2026/12/04 01:06:38 6916578 2caa22f9 [DEBUG Client 20792] Generating level 58 area "P2_1" with seed 1880558466
+2026/12/04 01:06:39 6917687 7fbd1225 [INFO Client 20792] [SCENE] Set Source [The Khari Crossing]
+2026/12/04 01:23:40 7938781 7fbd1225 [INFO Client 20792] [SCENE] Set Source [(null)]
+2026/12/04 01:23:41 7939000 7fbd1225 [INFO Client 20792] [SCENE] Set Source [(unknown)]
+2026/12/04 01:24:14 7972640 7fbd1225 [INFO Client 20792] [SCENE] Set Source [(null)]
+2026/12/04 01:24:14 7972750 2caa22f9 [DEBUG Client 20792] Generating level 1 area "G1_1" with seed 2364293761
+2026/12/04 01:24:14 7972859 7fbd1225 [INFO Client 20792] [SCENE] Set Source [The Riverbank]
+2026/12/04 01:25:54 8072046 2caa22f9 [DEBUG Client 20792] Generating level 15 area "G1_town" with seed 1
+2026/12/04 01:25:54 8072187 7fbd1225 [INFO Client 20792] [SCENE] Set Source [(null)]
+2026/12/04 01:25:54 8072187 7fbd1225 [INFO Client 20792] [SCENE] Set Source [Clearfell Encampment]
+2026/12/04 01:26:18 8096546 2caa22f9 [DEBUG Client 20792] Generating level 2 area "G1_2" with seed 2479882574
+2026/12/04 01:26:18 8096687 7fbd1225 [INFO Client 20792] [SCENE] Set Source [(null)]
+2026/12/04 01:26:18 8096687 7fbd1225 [INFO Client 20792] [SCENE] Set Source [Clearfell]
+2026/12/04 01:26:59 8137281 2caa22f9 [DEBUG Client 20792] Generating level 2 area "G1_2" with seed 2479882574
+2026/12/04 01:26:59 8137328 7fbd1225 [INFO Client 20792] [SCENE] Set Source [(null)]
+2026/12/04 01:26:59 8137343 7fbd1225 [INFO Client 20792] [SCENE] Set Source [Clearfell]
+2026/12/04 01:28:23 8221843 2caa22f9 [DEBUG Client 20792] Generating level 4 area "G1_4" with seed 496309696
+2026/12/04 01:28:24 8222046 7fbd1225 [INFO Client 20792] [SCENE] Set Source [(null)]
+2026/12/04 01:28:24 8222062 7fbd1225 [INFO Client 20792] [SCENE] Set Source [The Grelwood]
+2026/12/04 01:28:54 8252890 2caa22f9 [DEBUG Client 20792] Generating level 4 area "G1_4" with seed 496309696
+2026/12/04 01:28:55 8252984 7fbd1225 [INFO Client 20792] [SCENE] Set Source [(null)]
+2026/12/04 01:28:55 8253000 7fbd1225 [INFO Client 20792] [SCENE] Set Source [The Grelwood]
+2026/12/04 01:30:23 8341906 2caa22f9 [DEBUG Client 20792] Generating level 5 area "G1_5" with seed 1362533302
+2026/12/04 01:30:24 8342078 7fbd1225 [INFO Client 20792] [SCENE] Set Source [(null)]
+2026/12/04 01:30:24 8342078 7fbd1225 [INFO Client 20792] [SCENE] Set Source [The Red Vale]
+2026/12/04 01:35:57 8675218 2caa22f9 [DEBUG Client 20792] Generating level 15 area "G1_town" with seed 1
+2026/12/04 01:35:57 8675312 7fbd1225 [INFO Client 20792] [SCENE] Set Source [(null)]
+2026/12/04 01:35:57 8675328 7fbd1225 [INFO Client 20792] [SCENE] Set Source [Clearfell Encampment]
+2026/12/04 01:36:56 8734546 7fbd1225 [INFO Client 20792] [SCENE] Set Source [Act 1]
+2026/12/04 01:36:57 8735828 2caa22f9 [DEBUG Client 20792] Generating level 4 area "G1_4" with seed 496309696
+2026/12/04 01:36:58 8736015 7fbd1225 [INFO Client 20792] [SCENE] Set Source [(null)]
+2026/12/04 01:36:58 8736015 7fbd1225 [INFO Client 20792] [SCENE] Set Source [The Grelwood]
+2026/12/04 01:37:12 8750234 2caa22f9 [DEBUG Client 20792] Generating level 15 area "G1_town" with seed 1
+2026/12/04 01:37:12 8750265 7fbd1225 [INFO Client 20792] [SCENE] Set Source [(null)]
+2026/12/04 01:37:12 8750265 7fbd1225 [INFO Client 20792] [SCENE] Set Source [Clearfell Encampment]
+2026/12/04 01:37:17 8755687 2caa22f9 [DEBUG Client 20792] Generating level 4 area "G1_4" with seed 496309696
+2026/12/04 01:37:17 8755781 7fbd1225 [INFO Client 20792] [SCENE] Set Source [(null)]
+2026/12/04 01:37:17 8755781 7fbd1225 [INFO Client 20792] [SCENE] Set Source [The Grelwood]
+2026/12/04 01:37:24 8762000 2caa22f9 [DEBUG Client 20792] Generating level 6 area "G1_6" with seed 3417470137
+2026/12/04 01:37:24 8762234 7fbd1225 [INFO Client 20792] [SCENE] Set Source [(null)]
+2026/12/04 01:37:24 8762250 7fbd1225 [INFO Client 20792] [SCENE] Set Source [The Grim Tangle]
+2026/12/04 01:38:59 8857593 2caa22f9 [DEBUG Client 20792] Generating level 7 area "G1_7" with seed 2374236591
+2026/12/04 01:38:59 8857718 7fbd1225 [INFO Client 20792] [SCENE] Set Source [(null)]
+2026/12/04 01:38:59 8857718 7fbd1225 [INFO Client 20792] [SCENE] Set Source [Cemetery of the Eternals]
+2026/12/04 01:41:05 8983015 2caa22f9 [DEBUG Client 20792] Generating level 8 area "G1_9" with seed 126138983
+2026/12/04 01:41:05 8983093 7fbd1225 [INFO Client 20792] [SCENE] Set Source [(null)]
+2026/12/04 01:41:05 8983109 7fbd1225 [INFO Client 20792] [SCENE] Set Source [Tomb of the Consort]
+2026/12/04 01:43:31 9129765 2caa22f9 [DEBUG Client 20792] Generating level 7 area "G1_7" with seed 2374236591
+2026/12/04 01:43:31 9129828 7fbd1225 [INFO Client 20792] [SCENE] Set Source [(null)]
+2026/12/04 01:43:31 9129828 7fbd1225 [INFO Client 20792] [SCENE] Set Source [Cemetery of the Eternals]
+2026/12/04 01:43:46 9143937 2caa22f9 [DEBUG Client 20792] Generating level 9 area "G1_8" with seed 3834753774
+2026/12/04 01:43:46 9144000 7fbd1225 [INFO Client 20792] [SCENE] Set Source [(null)]
+2026/12/04 01:43:46 9144000 7fbd1225 [INFO Client 20792] [SCENE] Set Source [Mausoleum of the Praetor]
+2026/12/04 01:46:30 9308265 2caa22f9 [DEBUG Client 20792] Generating level 7 area "G1_7" with seed 2374236591
+2026/12/04 01:46:30 9308328 7fbd1225 [INFO Client 20792] [SCENE] Set Source [(null)]
+2026/12/04 01:46:30 9308328 7fbd1225 [INFO Client 20792] [SCENE] Set Source [Cemetery of the Eternals]
+2026/12/04 01:46:38 9316453 2caa22f9 [DEBUG Client 20792] Generating level 7 area "G1_7" with seed 2374236591
+2026/12/04 01:46:38 9316500 7fbd1225 [INFO Client 20792] [SCENE] Set Source [(null)]
+2026/12/04 01:46:38 9316515 7fbd1225 [INFO Client 20792] [SCENE] Set Source [Cemetery of the Eternals]
+2026/12/04 01:48:10 9408078 2caa22f9 [DEBUG Client 20792] Generating level 15 area "G1_town" with seed 1
+2026/12/04 01:48:10 9408234 7fbd1225 [INFO Client 20792] [SCENE] Set Source [(null)]
+2026/12/04 01:48:10 9408250 7fbd1225 [INFO Client 20792] [SCENE] Set Source [Clearfell Encampment]
+2026/12/04 01:49:20 9478140 2caa22f9 [DEBUG Client 20792] Generating level 7 area "G1_7" with seed 2374236591
+2026/12/04 01:49:20 9478203 7fbd1225 [INFO Client 20792] [SCENE] Set Source [(null)]
+2026/12/04 01:49:20 9478203 7fbd1225 [INFO Client 20792] [SCENE] Set Source [Cemetery of the Eternals]
+2026/12/04 01:49:33 9491781 2caa22f9 [DEBUG Client 20792] Generating level 10 area "G1_11" with seed 3646010037
+2026/12/04 01:49:34 9492062 7fbd1225 [INFO Client 20792] [SCENE] Set Source [(null)]
+2026/12/04 01:49:34 9492062 7fbd1225 [INFO Client 20792] [SCENE] Set Source [Hunting Grounds]
+2026/12/04 01:50:33 9551250 7fbd1225 [INFO Client 20792] [SCENE] Set Source [(null)]
+2026/12/04 01:50:33 9551453 7fbd1225 [INFO Client 20792] [SCENE] Set Source [(unknown)]
+2026/12/04 02:18:47 11245015 7fbd1225 [INFO Client 20792] [SCENE] Set Source [(null)]
+2026/12/04 02:18:47 11245140 2caa22f9 [DEBUG Client 20792] Generating level 65 area "HideoutCanal" with seed 1
+2026/12/04 02:18:47 11245312 7fbd1225 [INFO Client 20792] [SCENE] Set Source [Canal Hideout]
+2026/12/04 02:18:56 11254875 7fbd1225 [INFO Client 20792] [SCENE] Set Source [(null)]
+2026/12/04 02:18:57 11255046 7fbd1225 [INFO Client 20792] [SCENE] Set Source [(unknown)]
+2026/12/04 02:19:01 11259640 7fbd1225 [INFO Client 20792] [SCENE] Set Source [(null)]
+2026/12/04 02:19:01 11259750 2caa22f9 [DEBUG Client 20792] Generating level 36 area "G3_5" with seed 1850733001
+2026/12/04 02:19:02 11260375 7fbd1225 [INFO Client 20792] [SCENE] Set Source [Chimeral Wetlands]

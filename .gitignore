@@ -1,0 +1,13 @@
+# Entorno virtual y cachés de Python
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Salida de PyInstaller (empaquetar_exe.bat)
+build/
+dist/
+*.spec
+
+# Progreso de la partida: es de cada equipo y se crea solo
+progreso.json

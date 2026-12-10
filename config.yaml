@@ -1,0 +1,68 @@
+# ============================================================================
+#  Configuración del overlay de leveling de PoE2
+#  Los cambios se aplican al cerrar y volver a abrir el overlay.
+#  (La ruta, en cambio, se recarga sola cada vez que guardas su archivo.)
+# ============================================================================
+
+# Client.txt del juego. Solo se lee, nunca se escribe en él.
+# Usa comillas simples para que las barras invertidas \ no den problemas.
+client_txt: 'C:\Program Files (x86)\Steam\steamapps\common\Path of Exile 2\logs\Client.txt'
+
+# Archivo con tu ruta. Si no es una ruta completa, se busca junto a este archivo.
+ruta: ruta_ejemplo.yaml
+
+# Título exacto de la ventana del juego. El overlay (y sus hotkeys) solo están
+# activos mientras la ventana en primer plano se llama así.
+titulo_ventana_juego: "Path of Exile 2"
+
+ventana:
+  x: 43                        # posición en píxeles desde la izquierda de la pantalla
+  y: 32                       # posición en píxeles desde arriba
+                               # (x e y se actualizan solos al mover la ventana en modo edición)
+  ancho: 460                   # ancho en píxeles; el alto se ajusta al contenido
+  tam_fuente: 12               # tamaño de la letra, en puntos
+  fuente: "Segoe UI"
+  opacidad: 1.0                # opacidad de toda la ventana, texto incluido (0.1 - 1.0)
+  opacidad_fondo: 0.7          # opacidad del panel oscuro tras el texto (0 = sin fondo, 1 = opaco)
+  mostrar_id_zona: false       # true: muestra también el id interno de la zona actual (p. ej. G1_4)
+  solo_con_juego_activo: true  # false: visible siempre, aunque PoE2 no tenga el foco
+
+# Hotkeys globales. Formato: modificadores + tecla, unidos con «+».
+#   Modificadores: ctrl, alt, shift, win
+#   Teclas: letras, números, f1-f24, left/right/up/down, pageup/pagedown, home/end,
+#           insert/delete, space, tab, numpad0-numpad9
+# Deja uno vacío ("") para desactivarlo. Mientras PoE2 tiene el foco, estas
+# combinaciones las recibe el overlay y no el juego: elige unas que no uses.
+# En teclado español, AltGr equivale a ctrl+alt (AltGr+E = €): evita ctrl+alt+e.
+hotkeys:
+  paso_siguiente: "ctrl+alt+right"
+  paso_anterior: "ctrl+alt+left"
+  mostrar_ocultar: "ctrl+alt+h"
+  reiniciar_ruta: "ctrl+alt+shift+r"   # vuelve al paso 1 sin pedir confirmación
+  recargar_ruta: "ctrl+alt+l"          # la ruta también se recarga sola al guardar el archivo
+  modo_edicion: "ctrl+alt+m"           # mover la ventana con el ratón; púlsalo otra vez para terminar
+
+# Etiquetas de las notas: true = se muestran, false = se ocultan todas las de esa
+# etiqueta. Las etiquetas que uses en la ruta y no aparezcan aquí se muestran.
+etiquetas:
+  boss: true
+  recompensa: true
+  gema: true
+  aviso: true
+  nivel: true                  # nivel recomendado: «- nivel: "5"» en las notas de un paso
+  nota: true                  # «nota» es la etiqueta de las notas escritas sin etiqueta
+
+# Color de cada etiqueta (opcional). Entre comillas, formato "#rrggbb".
+colores_etiquetas:
+  boss: "#ff7b72"
+  recompensa: "#f2cc60"
+  gema: "#56d4dd"
+  aviso: "#ffa657"
+  nivel: "#bc8cff"             # púrpura
+  nota: "#b1bac4"
+
+# Zonas en las que entrar nunca da aviso de «fuera de ruta» (ciudades y hideouts).
+# Son patrones sobre el id interno; «*» vale por cualquier texto.
+zonas_neutrales:
+  - "*_town"
+  - "Hideout*"

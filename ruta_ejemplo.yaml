@@ -1,0 +1,96 @@
+# ============================================================================
+#  EJEMPLO DE FORMATO — ESTO NO ES UNA RUTA REAL
+#
+#  Los 4 pasos de abajo solo enseñan cómo se escribe el archivo. Los objetivos
+#  y las notas son texto de relleno; los nombres e ids de zona son los que
+#  aparecen en tu propio Client.txt.
+#
+#  Para escribir tu ruta: copia este archivo (p. ej. como mi_ruta.yaml),
+#  sustituye los pasos por los tuyos y pon «ruta: mi_ruta.yaml» en config.yaml.
+#  Cada vez que guardes el archivo, el overlay lo recarga solo.
+# ============================================================================
+
+# Nombre de la ruta. Opcional; solo sale en la consola al cargarla.
+nombre: "EJEMPLO de formato"
+
+# «pasos» es una lista ORDENADA. Cada paso empieza con «- » y se sigue en ese
+# orden: la misma zona puede aparecer en varios pasos (revisitas).
+# El overlay avanza al paso siguiente solo cuando entras en la zona de ese paso.
+pasos:
+
+  # ----- EJEMPLO 1: zona indicada por su nombre visible ---------------------
+  - zona: "The Riverbank"       # nombre de la zona tal como sale en tu juego
+                                # (da igual mayúsculas/minúsculas)
+    objetivo: "Matar al boss"   # obligatorio: lo que muestra el overlay
+
+  # ----- EJEMPLO 2: zona indicada por su id interno -------------------------
+  - zona: "Clearfell Encampment"       # id interno (lo ves en la consola del overlay, o con
+    objetivo: "Hablar con Renly"
+    notas: "Buscar por Talisman/Daga"
+      
+    # sin «notas»: son opcionales
+
+  # ----- EJEMPLO 3: nombre e id a la vez ------------------------------------
+  - zona: "Clearfell"           # con los dos, «zona» es solo el nombre que se muestra...
+    objetivo: "Encontrar Mud Borrow"
+    notas: 
+      - boss: "+10% cold res"
+      - gema: "En un bahul"
+
+      #- etiqueta: recompensa    # forma larga de una nota: «etiqueta» + «texto»
+      #  texto: "(EJEMPLO) Recompensa de relleno"
+      #- gema: "(EJEMPLO) Gema de relleno"
+
+  - zona: "Mud Burrow"           # con los dos, «zona» es solo el nombre que se muestra...
+    objetivo: "Matar al boss y volver al campamento"
+
+  
+  - zona: "Clearfell Encampment"   # nombre que se muestra
+    id: G1_town                    # la zona se reconoce por el id
+    objetivo: "Hablar con Renly para gema. Ir a The Grelwood"
+
+
+  # ----- EJEMPLO 4 -----------------------------------------------------------
+  - zona: "The Grelwood"
+    objetivo: "Desbloquear los los TPs e ir a Red Vale"
+    notas:
+      - boss: "Pociones y support"
+
+  - zona: "The red vale"
+    objetivo: "Matar boss y teleport a campamento"
+    notas:
+      - nivel: "5"
+      - aviso: "nivel ++"
+      - aviso: revisar los caches para upgradear arma si es mala
+
+  - zona: "Clearfell Encampment"   # nombre que se muestra
+    id: G1_town                    # la zona se reconoce por el id
+    objetivo: "Hablar con Renly(objeto de misión) y volver al arbol en The Grelwood"
+    notas: 
+      - aviso: "Aprovechar para vender/comprar"
+
+  - zona: "The Grelwood"
+    objetivo: "Pinchar el arbol y TP al campamento"
+
+  - zona: "Clearfell Encampment"   # nombre que se muestra
+    id: G1_town                    # la zona se reconoce por el id
+    objetivo: "Hablar con Una e ir a The Grim Tangle"
+
+  - zona: "The Grim Tangle"   # nombre que se muestra
+    objetivo: "Encontrar la salida"
+
+  - zona: "Cemetery of the Eternals"   # nombre que se muestra
+    objetivo: "Encontrar las 2 tumbas. Entrar primero en Tomb Of The Consort"
+    notas: 
+      - aviso: "Coger anillo en la tumba"
+      - aviso: "nivel ++"
+
+  
+  
+
+# Notas ligadas a una ZONA en lugar de a un paso (opcional): se muestran siempre
+# que estés en esa zona, vayas por el paso que vayas.
+# notas_de_zona:
+#   - id: G1_town                 # la zona, igual que en un paso: «zona:», «id:» o ambos
+#     notas:
+#       - aviso: "(EJEMPLO) Nota que sale cada vez que entras en esta zona"
