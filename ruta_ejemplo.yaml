@@ -102,7 +102,7 @@ pasos:
     notas:
       - aviso: "Revisar tienda mientrar revive THe Hooded One"
 
-  - zona: "The Hunting Grounds" # nombre que se muestra
+  - zona: "Hunting Grounds" # nombre que se muestra
     objetivo: "desbloquear TP a Freythorn y Ogham Farmlands"
     notas:
       - boss: "The Crowbell: 2 kill points. OBLIGATORIO"
@@ -257,7 +257,7 @@ pasos:
     id: G2_town # la zona se reconoce por el id
     objetivo: "Mover la caravana a Dreadnought. Recoger recompensa de skill points"
 
-  - zona: "Dreadnought"
+  - zona: "The Dreadnought"
     objetivo: "Rush boss final"
     notas:
       - aviso: "Revisar que las pociones estén actualizadas para tener buen sustain contra el boss"
