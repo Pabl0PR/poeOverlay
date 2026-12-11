@@ -377,6 +377,71 @@ pasos:
     id: G3_town # la zona se reconoce por el id
     objetivo: "Hablar con las exclamaciones + hablar con Alva para ir a act 4"
 
+  # acto 4
+
+  - zona: "Kingsmarch"
+    id: G4_town # la zona se reconoce por el id
+    objetivo: "Hablar con las exclamaciones + recompensa ALVA + ir a Isle of Kin"
+
+  - zona: "Isle of Kin"
+    objetivo: "Matar al boss + Entrar en Volcanic Warrens"
+    notas:
+      - aviso: "los mobs encerrado en jaulas son magicos. Buenos para exp"
+      - gema: "support lvl 4 en un mounstruo rare encerrado en una jaula. RECOMENDADO"
+
+  - zona: "Volcanic Warrens"
+    objetivo: "Matar al boss + return to ship"
+    notas:
+      - aviso: "layout: hug wall"
+      - boss: "boss secundario que da un anillo rare. RECOMENDABLE"
+
+  - zona: "Kingsmarch"
+    id: G4_town # la zona se reconoce por el id
+    objetivo: "ir a Abandoned prison"
+
+  - zona: "Abandoned Prison"
+    objetivo: "Encontrar bufo + entrar en Solitary Confinement"
+    notas:
+      - aviso: "conseguir llave que sueltan los mobs y entrar en la celda. BUFO PERMANENTE"
+
+  - zona: "Solitary Confinement"
+    objetivo: "Matar boss + volver al barco"
+    notas:
+      - aviso: "layout: bordear por donde entran las olas"
+
+  - zona: "Kingsmarch"
+    id: G4_town # la zona se reconoce por el id
+    objetivo: "ir a Whakapanu Island"
+    notas:
+      - aviso: "OPCIONAL: recoger recompensa(runa) del herrero en Kingsmarch"
+
+  - zona: "Whakapanu Island"
+    objetivo: "Matar boss tiburon + entrar Singing Caverns"
+    notas:
+      - aviso: "layout: hug wall"
+
+  - zona: "Singing Caverns"
+    objetivo: "Encontrar perla + matar boss(OJO HABLAR CON EL NPM AL MATARLO) + volver ciudad"
+    notas:
+      - aviso: "layout: si escuchas al boss cantar es que esta cerca. Normalmente sobre el medio del mapa. Para la perla hug wall"
+
+  - zona: "Kingsmarch"
+    id: G4_town # la zona se reconoce por el id
+    objetivo: "recompensa Rog + ir a Eye of Hinekora"
+
+  - zona: "Eye of Hinekora"
+    objetivo: "Encontrar npc mision en altar + entrar a Halls of the Dead"
+
+  - zona: "Halls of the Dead"
+    objetivo: "hacer los totems que dan permanente + matar boss + entrar Trial of the ancestors"
+
+  - zona: "Trial of the ancestors"
+    objetivo: "recompensa(2 skill points) + volver a Kingsmarch"
+
+  - zona: "Kingsmarch"
+    id: G4_town # la zona se reconoce por el id
+    objetivo: "ir a ngakanu + ir a Kedge Bay"
+
 # Notas ligadas a una ZONA en lugar de a un paso (opcional): se muestran siempre
 # que estés en esa zona, vayas por el paso que vayas.
 # notas_de_zona:
